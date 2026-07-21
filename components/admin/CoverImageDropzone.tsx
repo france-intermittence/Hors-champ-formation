@@ -10,9 +10,18 @@ interface CoverImageDropzoneProps {
   onChange: (url: string) => void;
   /** Slug/titre courant utilisé pour nommer le fichier au moment du dépôt. */
   slugHint: string;
+  /** Route d'upload à utiliser (bucket cible différent selon le contenu). */
+  endpoint?: string;
+  hint?: string;
 }
 
-export default function CoverImageDropzone({ value, onChange, slugHint }: CoverImageDropzoneProps) {
+export default function CoverImageDropzone({
+  value,
+  onChange,
+  slugHint,
+  endpoint = "/api/admin/blog/upload-image",
+  hint = "Conversion automatique en .webp, nommée d'après le titre.",
+}: CoverImageDropzoneProps) {
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -29,7 +38,7 @@ export default function CoverImageDropzone({ value, onChange, slugHint }: CoverI
       const formData = new FormData();
       formData.append("file", file);
       formData.append("slug", slugHint);
-      const res = await fetch("/api/admin/blog/upload-image", { method: "POST", body: formData });
+      const res = await fetch(endpoint, { method: "POST", body: formData });
       if (!res.ok) throw new Error("upload-failed");
       const data = await res.json();
       onChange(data.url);
@@ -79,9 +88,7 @@ export default function CoverImageDropzone({ value, onChange, slugHint }: CoverI
           <p className="font-condensed text-sm font-semibold uppercase tracking-wide2 text-ink">
             {uploading ? "Envoi en cours..." : "Glissez-déposez une image, ou cliquez"}
           </p>
-          <p className="text-xs text-muted">
-            Conversion automatique en .webp, nommée d&apos;après le titre de l&apos;article.
-          </p>
+          <p className="text-xs text-muted">{hint}</p>
         </div>
       )}
       <input
