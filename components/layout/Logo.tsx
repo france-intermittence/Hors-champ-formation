@@ -19,7 +19,7 @@ export default function Logo({
       <span className="relative h-12 w-12 shrink-0 overflow-hidden">
         <Image
           src="/brand/logo-horschamp.png"
-          alt=""
+          alt="Hors Champ Formation"
           fill
           sizes="48px"
           className={cn("object-contain", onDark && "invert")}

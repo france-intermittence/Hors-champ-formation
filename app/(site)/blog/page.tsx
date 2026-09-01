@@ -20,6 +20,9 @@ import { pad2 } from "@/lib/utils";
 import JsonLd from "@/components/ui/JsonLd";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
+/** ISR : le contenu éditable depuis /admin est rafraîchi au plus tard 1 h après publication. */
+export const revalidate = 3600;
+
 export const metadata: Metadata = buildMetadata({
   title: "Blog : conseils audiovisuels",
   description:

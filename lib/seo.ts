@@ -68,8 +68,11 @@ export function organizationJsonLd() {
       addressCountry: "FR",
     },
     areaServed: "Paris, Île-de-France, France",
-    // Profils officiels — renforcent l'entité (knowledge graph).
-    sameAs: [site.social.instagram, site.social.linkedin, site.social.youtube],
+    // Profils officiels de l'organisme — renforcent l'entité (knowledge graph).
+    // Le LinkedIn du footer est un profil personnel : il désigne une personne,
+    // pas l'organisme, et casserait la résolution d'entité s'il figurait ici.
+    // À réintégrer le jour où une page LinkedIn « company » existe.
+    sameAs: [site.social.instagram, site.social.youtube],
     description:
       "Organisme de formation audiovisuelle en présentiel à Paris : tournage, image, cadrage, lumière, prise de son, montage, mixage et étalonnage.",
   };

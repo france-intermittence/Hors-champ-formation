@@ -6,7 +6,7 @@ export const site = {
   legalName: "Hors Champ Formation",
   shortName: "Hors Champ",
   baseline: "Ce que vous ne voyez pas fait la différence.",
-  url: "https://www.horschamp-formation.fr",
+  url: "https://horschamp-formation.fr",
   email: "contact@horschamp-formation.fr",
   phone: "+33777325243",
   phoneDisplay: "07 77 32 52 43",
@@ -20,7 +20,7 @@ export const site = {
       Remplacez par vos vraies URLs. */
   social: {
     instagram: "https://www.instagram.com/horschampformation",
-    linkedin: "https://www.linkedin.com/company/horschampformation",
+    linkedin: "https://www.linkedin.com/in/solal-elmosnino-1949b3153/",
     youtube: "https://www.youtube.com/@horschampformation",
   },
 };

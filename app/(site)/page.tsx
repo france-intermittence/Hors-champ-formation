@@ -19,6 +19,9 @@ import { generalFaq } from "@/data/faq";
 import { buildMetadata } from "@/lib/seo";
 import type { Step } from "@/types";
 
+/** ISR : le contenu éditable depuis /admin est rafraîchi au plus tard 1 h après publication. */
+export const revalidate = 3600;
+
 export const metadata = buildMetadata({
   title: "Hors Champ Formation — Formation audiovisuelle à Paris",
   description:
@@ -102,9 +105,6 @@ export default async function HomePage() {
         <div className="mt-12">
           <StatsBlock />
         </div>
-        <p className="mt-4 font-mono text-xs text-muted">
-          Chiffres indicatifs — à confirmer avant publication.
-        </p>
       </Section>
 
       {/* Témoignages — vrais avis Trustpilot si configuré, sinon carrousel interne */}

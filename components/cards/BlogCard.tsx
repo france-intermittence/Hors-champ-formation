@@ -24,7 +24,7 @@ export default function BlogCard({ post, horizontal = false }: BlogCardProps) {
             <>
               <Image
                 src={post.image}
-                alt=""
+                alt={`Illustration de l’article « ${post.title} » — ${post.category}`}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover grayscale contrast-110 transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
@@ -75,7 +75,7 @@ export default function BlogCard({ post, horizontal = false }: BlogCardProps) {
           <>
             <Image
               src={post.image}
-              alt=""
+              alt={`Illustration de l’article « ${post.title} » — ${post.category}`}
               fill
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
               className="object-cover grayscale contrast-110 transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
