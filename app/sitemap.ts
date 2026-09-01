@@ -3,6 +3,9 @@ import { site } from "@/data/navigation";
 import { getAllFormationSlugs } from "@/data/formations";
 import { getAllPostSlugs } from "@/data/posts";
 
+/** ISR : le contenu éditable depuis /admin est rafraîchi au plus tard 1 h après publication. */
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "",

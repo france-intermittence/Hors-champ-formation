@@ -120,7 +120,7 @@ export default function MethodePage() {
                   <div className="relative aspect-[3/4] overflow-hidden border border-line bg-ghost/20">
                     <Image
                       src={member.image}
-                      alt=""
+                      alt={`${member.name}, ${member.role} — formateur chez Hors Champ Formation`}
                       fill
                       sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                       className="object-cover grayscale contrast-110 transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
@@ -146,14 +146,10 @@ export default function MethodePage() {
       {/* Studio & matériel */}
       <Section tone="paper" divider>
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div
-            className="film-grain viewfinder relative aspect-[16/10] overflow-hidden border border-line bg-ghost/20"
-            role="img"
-            aria-label="Notre studio — Paris"
-          >
+          <div className="film-grain viewfinder relative aspect-[16/10] overflow-hidden border border-line bg-ghost/20">
             <Image
               src="/methode/studio-pratique.jpg"
-              alt=""
+              alt="Le studio de tournage Hors Champ Formation à Paris, équipé pour la mise en pratique"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover grayscale contrast-110"

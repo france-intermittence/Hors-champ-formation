@@ -38,6 +38,11 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+/** ISR : le contenu éditable depuis /admin est rafraîchi au plus tard 1 h après publication. */
+export const revalidate = 3600;
+/** Un slug créé après le build est rendu à la demande plutôt qu'en 404. */
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
   const slugs = await getAllFormationSlugs();
   return slugs.map((slug) => ({ slug }));
@@ -164,14 +169,10 @@ export default async function FormationDetailPage({ params }: PageProps) {
               </div>
             </div>
             {formation.image ? (
-              <div
-                className="film-grain viewfinder relative aspect-[16/10] overflow-hidden border border-line bg-ghost/20"
-                role="img"
-                aria-label={formation.imageAlt || `${formation.category} — ${formation.location}`}
-              >
+              <div className="film-grain viewfinder relative aspect-[16/10] overflow-hidden border border-line bg-ghost/20">
                 <Image
                   src={formation.image}
-                  alt=""
+                  alt={formation.imageAlt || `Formation ${formation.title} — ${formation.category} en présentiel à ${formation.location}`}
                   fill
                   priority
                   sizes="(min-width: 1024px) 50vw, 100vw"

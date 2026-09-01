@@ -32,7 +32,7 @@ export default function Avatar({ name, image, size = 56, className }: AvatarProp
       style={{ width: size, height: size }}
     >
       {image ? (
-        <Image src={image} alt="" fill sizes={`${size}px`} className="object-cover" />
+        <Image src={image} alt={name} fill sizes={`${size}px`} className="object-cover" />
       ) : (
         <span
           className="font-display uppercase leading-none text-ink/70"

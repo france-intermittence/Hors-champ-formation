@@ -27,7 +27,7 @@ export default function FormationCard({
             <>
               <Image
                 src={formation.image}
-                alt=""
+                alt={formation.imageAlt || `Formation ${formation.title} — ${formation.category} à Paris`}
                 fill
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="object-cover grayscale contrast-110 transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"

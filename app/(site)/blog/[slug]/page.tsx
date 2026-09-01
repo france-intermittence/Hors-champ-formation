@@ -22,10 +22,16 @@ import CTASection from "@/components/sections/CTASection";
 import BlogCard from "@/components/cards/BlogCard";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import JsonLd from "@/components/ui/JsonLd";
+import { renderRichText } from "@/components/ui/RichText";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
+
+/** ISR : le contenu éditable depuis /admin est rafraîchi au plus tard 1 h après publication. */
+export const revalidate = 3600;
+/** Un slug créé après le build est rendu à la demande plutôt qu'en 404. */
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const slugs = await getAllPostSlugs();
@@ -104,7 +110,7 @@ export default async function ArticlePage({ params }: PageProps) {
             {post.title}
           </h1>
           <p className="mt-6 max-w-2xl text-xl leading-relaxed text-muted">
-            {post.intro}
+            {renderRichText(post.intro)}
           </p>
           <p className="mt-6 font-mono text-xs uppercase tracking-wide2 text-muted">
             Par {post.author}
@@ -115,14 +121,10 @@ export default async function ArticlePage({ params }: PageProps) {
       {/* Image principale */}
       <Container className="py-10 lg:py-12">
         {post.image ? (
-          <div
-            className="film-grain viewfinder relative aspect-[21/9] overflow-hidden border border-line bg-ghost/20"
-            role="img"
-            aria-label={`${post.category} — ${post.title}`}
-          >
+          <div className="film-grain viewfinder relative aspect-[21/9] overflow-hidden border border-line bg-ghost/20">
             <Image
               src={post.image}
-              alt=""
+              alt={`Illustration de l’article « ${post.title} » — ${post.category}`}
               fill
               priority
               sizes="100vw"
@@ -183,7 +185,7 @@ export default async function ArticlePage({ params }: PageProps) {
                 <div className="mt-5 space-y-4">
                   {section.body.map((paragraph, p) => (
                     <p key={`${section.id}-${p}`} className="text-lg leading-relaxed text-ink/85">
-                      {paragraph}
+                      {renderRichText(paragraph)}
                     </p>
                   ))}
                 </div>

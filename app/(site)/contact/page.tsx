@@ -16,6 +16,9 @@ import JsonLd from "@/components/ui/JsonLd";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import type { Step } from "@/types";
 
+/** ISR : le contenu éditable depuis /admin est rafraîchi au plus tard 1 h après publication. */
+export const revalidate = 3600;
+
 export const metadata: Metadata = buildMetadata({
   title: "Contact — échangeons sur votre projet",
   description:

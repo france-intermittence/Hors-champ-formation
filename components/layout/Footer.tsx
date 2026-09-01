@@ -21,7 +21,7 @@ export default function Footer() {
               <span className="relative h-16 w-16 shrink-0 overflow-hidden">
                 <Image
                   src="/brand/logo-horschamp.png"
-                  alt=""
+                  alt="Hors Champ Formation"
                   fill
                   sizes="64px"
                   className="object-contain invert"
