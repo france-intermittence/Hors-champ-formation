@@ -190,7 +190,7 @@ export default async function FormationsPage() {
         title="Prêt à passer à l'action ?"
         intro="Échangeons sur votre projet et trouvons ensemble la formation qui vous correspond."
         primary={{ label: "Nous contacter", href: "/contact" }}
-        secondary={{ label: "S'inscrire", href: "/financement" }}
+        secondary={{ label: "S'inscrire", href: "/contact" }}
       />
     </>
   );

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/data/navigation";
 import { getAllFormationSlugs } from "@/data/formations";
-import { getAllPostSlugs } from "@/data/posts";
+import { getAllPostSlugs, getBlogPageCount } from "@/data/posts";
 
 /** ISR : le contenu éditable depuis /admin est rafraîchi au plus tard 1 h après publication. */
 export const revalidate = 3600;
@@ -38,5 +38,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...formationRoutes, ...postRoutes];
+  // Pages 2 et suivantes du blog : sans elles, les articles au-dela de la
+  // premiere page ne sont atteignables que par le lien "Suivant".
+  const blogPageCount = await getBlogPageCount();
+  const blogPaginationRoutes = Array.from({ length: Math.max(0, blogPageCount - 1) }, (_, i) => ({
+    url: `${site.url}/blog/page/${i + 2}`,
+    changeFrequency: "weekly" as const,
+    priority: 0.4,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...formationRoutes,
+    ...postRoutes,
+    ...blogPaginationRoutes,
+  ];
 }

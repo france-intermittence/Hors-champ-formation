@@ -288,14 +288,14 @@ export default async function FormationDetailPage({ params }: PageProps) {
       <CTASection
         title="Prêt à passer à l'action ?"
         intro={`Rejoignez la formation ${formation.title} et apprenez par la pratique, en présentiel à Paris.`}
-        primary={{ label: "S'inscrire maintenant", href: "/financement" }}
+        primary={{ label: "S'inscrire maintenant", href: "/contact" }}
         secondary={{ label: "Poser une question", href: "/contact" }}
         words={["TOURNER", "CRÉER"]}
       />
 
       <StickyMobileCTA
         label="S'inscrire"
-        href="/financement"
+        href="/contact"
         hint={formatPrice(formation.price)}
       />
 

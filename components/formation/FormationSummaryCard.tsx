@@ -40,7 +40,7 @@ export default function FormationSummaryCard({
       </dl>
 
       <div className="mt-6 flex flex-col gap-3">
-        <CTAButton href="/financement" fullWidth>
+        <CTAButton href="/contact" fullWidth>
           S&apos;inscrire
         </CTAButton>
         {formation.programPdfUrl ? (

@@ -73,7 +73,7 @@ export default function Header() {
 
         <div className="flex items-center gap-3">
           <Link
-            href="/financement"
+            href="/contact"
             data-track="header-signup"
             className="group hidden items-center gap-2 border border-ink bg-ink px-6 py-3 font-condensed text-sm font-semibold uppercase tracking-wide2 text-canvas transition-colors hover:bg-transparent hover:text-ink sm:inline-flex"
           >
@@ -121,7 +121,7 @@ export default function Header() {
             </nav>
 
             <Link
-              href="/financement"
+              href="/contact"
               data-track="header-signup-mobile"
               className="mt-8 inline-flex w-full items-center justify-center gap-3 bg-ink px-8 py-5 font-condensed text-sm font-semibold uppercase tracking-wide2 text-canvas"
             >

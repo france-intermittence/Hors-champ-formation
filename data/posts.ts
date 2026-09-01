@@ -541,3 +541,55 @@ export async function getRelatedPosts(slug: string, count = 3): Promise<Post[]> 
   }
   return posts.filter((p) => p.slug !== slug).slice(0, count);
 }
+
+/** Nombre d'articles affichés par page sur le blog. */
+export const POSTS_PER_PAGE = 4;
+
+export interface PostsPage {
+  posts: Post[];
+  total: number;
+  totalPages: number;
+}
+
+/**
+ * Page d'articles pour le blog paginé, hors article à la une (affiché à part).
+ * `page` commence à 1. Une page hors bornes renvoie une liste vide, au caller
+ * de décider s'il faut un notFound().
+ */
+export async function getPostsPage(page: number, perPage = POSTS_PER_PAGE): Promise<PostsPage> {
+  const from = Math.max(0, (page - 1) * perPage);
+
+  try {
+    const { data, error, count } = await supabase
+      .from("posts")
+      .select("*", { count: "exact" })
+      .eq("featured", false)
+      .order("date", { ascending: false })
+      .range(from, from + perPage - 1);
+
+    if (error) throw error;
+    // `count` est null si la requête n'a pas abouti : on bascule alors sur le local.
+    if (data && count !== null) {
+      return {
+        posts: data.map(mapDbPost),
+        total: count,
+        totalPages: Math.max(1, Math.ceil(count / perPage)),
+      };
+    }
+  } catch (err) {
+    console.warn(`Supabase getPostsPage failed: ${(err as Error).message}. Falling back to local data.`);
+  }
+
+  const local = posts.filter((p) => !p.featured);
+  return {
+    posts: local.slice(from, from + perPage),
+    total: local.length,
+    totalPages: Math.max(1, Math.ceil(local.length / perPage)),
+  };
+}
+
+/** Nombre total de pages du blog — utilisé par generateStaticParams et le sitemap. */
+export async function getBlogPageCount(perPage = POSTS_PER_PAGE): Promise<number> {
+  const { totalPages } = await getPostsPage(1, perPage);
+  return totalPages;
+}

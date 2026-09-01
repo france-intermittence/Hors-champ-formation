@@ -11,7 +11,7 @@ import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
 import {
   getFeaturedPost,
-  getRecentPosts,
+  getPostsPage,
   getPopularPosts,
   blogCategories,
   resources,
@@ -19,6 +19,7 @@ import {
 import { pad2 } from "@/lib/utils";
 import JsonLd from "@/components/ui/JsonLd";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import Pagination from "@/components/ui/Pagination";
 
 /** ISR : le contenu éditable depuis /admin est rafraîchi au plus tard 1 h après publication. */
 export const revalidate = 3600;
@@ -37,9 +38,9 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function BlogPage() {
-  const [featured, recent, popular] = await Promise.all([
+  const [featured, page, popular] = await Promise.all([
     getFeaturedPost(),
-    getRecentPosts(4),
+    getPostsPage(1),
     getPopularPosts(5),
   ]);
 
@@ -87,12 +88,13 @@ export default async function BlogPage() {
       <Section divider>
         <SectionHeading label="Récemment" index="·" title={<>Articles récents</>} />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {recent.map((post, i) => (
+          {page.posts.map((post, i) => (
             <Reveal key={post.slug} delay={i * 80}>
               <BlogCard post={post} />
             </Reveal>
           ))}
         </div>
+        <Pagination currentPage={1} totalPages={page.totalPages} />
       </Section>
 
       {/* Articles populaires + Ressources */}
