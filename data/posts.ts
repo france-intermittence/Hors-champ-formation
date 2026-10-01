@@ -593,3 +593,51 @@ export async function getBlogPageCount(perPage = POSTS_PER_PAGE): Promise<number
   const { totalPages } = await getPostsPage(1, perPage);
   return totalPages;
 }
+
+export interface PostSearchHit {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  date: string;
+}
+
+const toHit = (p: Post): PostSearchHit => ({
+  slug: p.slug,
+  title: p.title,
+  excerpt: p.excerpt,
+  category: p.category,
+  date: p.date,
+});
+
+/** Retire les caractères qui casseraient le filtre PostgREST `or(...)` ou le motif ILIKE. */
+function sanitizeSearchTerm(q: string): string {
+  return q.replace(/[,()%*_\\"']/g, " ").replace(/\s+/g, " ").trim();
+}
+
+/** Recherche plein texte simple (titre, extrait, catégorie) pour la barre de recherche du blog. */
+export async function searchPosts(query: string, limit = 8): Promise<PostSearchHit[]> {
+  const term = sanitizeSearchTerm(query);
+  if (term.length < 2) return [];
+
+  try {
+    const pattern = `%${term}%`;
+    const { data, error } = await supabase
+      .from("posts")
+      .select("slug,title,excerpt,category,date")
+      .or(`title.ilike.${pattern},excerpt.ilike.${pattern},category.ilike.${pattern}`)
+      .order("date", { ascending: false })
+      .limit(limit);
+
+    if (error) throw error;
+    if (data) return data as PostSearchHit[];
+  } catch (err) {
+    console.warn(`Supabase searchPosts failed: ${(err as Error).message}. Falling back to local data.`);
+  }
+
+  const needle = term.toLowerCase();
+  return posts
+    .filter((p) => [p.title, p.excerpt, p.category].some((v) => v.toLowerCase().includes(needle)))
+    .slice(0, limit)
+    .map(toHit);
+}

@@ -21,7 +21,10 @@ function hrefForPage(basePath: string, page: number): string {
 export default function Pagination({ currentPage, totalPages, basePath = "/blog" }: PaginationProps) {
   if (totalPages <= 1) return null;
 
-  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+  // Fenêtre glissante de 3 numéros max, centrée sur la page courante.
+  const windowSize = Math.min(3, totalPages);
+  const start = Math.min(Math.max(currentPage - 1, 1), totalPages - windowSize + 1);
+  const pages = Array.from({ length: windowSize }, (_, i) => start + i);
   const hasPrev = currentPage > 1;
   const hasNext = currentPage < totalPages;
 
