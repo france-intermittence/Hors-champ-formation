@@ -16,7 +16,7 @@ export default function Footer() {
             <Link
               href="/"
               aria-label="Hors Champ Formation — accueil"
-              className="inline-flex items-center gap-4"
+              className="inline-flex items-center gap-4 focus-visible:outline-canvas"
             >
               <span className="relative h-16 w-16 shrink-0 overflow-hidden">
                 <Image
@@ -54,13 +54,31 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Hors Champ Formation sur ${label}`}
-                    className="inline-flex h-10 w-10 items-center justify-center border border-canvas/20 text-canvas/80 transition-colors hover:border-canvas hover:text-canvas"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-canvas/20 text-canvas/80 transition-colors hover:border-canvas hover:text-canvas focus-visible:outline-canvas"
                   >
                     <Icon className="h-4 w-4" aria-hidden />
                   </a>
                 </li>
               ))}
             </ul>
+
+            <div className="mt-8 max-w-xs border-t border-canvas/15 pt-6 text-xs leading-relaxed text-ghost">
+              {/* Logo officiel Qualiopi (actions de formation) : fichier fourni, non modifié,
+                  posé sur fond blanc pour respecter sa charte. */}
+              <Image
+                src="/brand/qualiopi-actions-de-formation.webp"
+                alt="Qualiopi, processus certifié, République française"
+                width={800}
+                height={500}
+                sizes="176px"
+                className="mb-4 h-auto w-44 bg-white"
+              />
+              <p>
+                La certification qualité a été délivrée au titre de la catégorie
+                d’action suivante : <span className="text-canvas">Actions de formation.</span>
+              </p>
+              <p className="mt-3">NDA : 11757613375</p>
+            </div>
           </div>
 
           {/* Colonnes de liens */}
@@ -78,7 +96,7 @@ export default function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-sm text-canvas/80 transition-colors hover:text-canvas"
+                      className="inline-flex min-h-11 items-center text-sm text-canvas/80 transition-colors hover:text-canvas focus-visible:outline-canvas"
                     >
                       {item.label}
                     </Link>
@@ -107,7 +125,7 @@ export default function Footer() {
                 <a
                   href={`mailto:${site.email}`}
                   data-track="footer-email"
-                  className="text-canvas/80 transition-colors hover:text-canvas"
+                  className="text-canvas/80 transition-colors hover:text-canvas focus-visible:outline-canvas"
                 >
                   {site.email}
                 </a>
@@ -117,7 +135,7 @@ export default function Footer() {
                 <a
                   href={`tel:${site.phone}`}
                   data-track="footer-phone"
-                  className="text-canvas/80 transition-colors hover:text-canvas"
+                  className="text-canvas/80 transition-colors hover:text-canvas focus-visible:outline-canvas"
                 >
                   {site.phoneDisplay}
                 </a>
@@ -127,7 +145,7 @@ export default function Footer() {
             <Link
               href="/contact"
               data-track="footer-appointment"
-              className="group mt-6 inline-flex items-center gap-2 font-condensed text-sm font-semibold uppercase tracking-wide2 text-canvas"
+              className="group mt-6 inline-flex min-h-11 items-center gap-2 font-condensed text-sm font-semibold uppercase tracking-wide2 text-canvas focus-visible:outline-canvas"
             >
               Prendre rendez-vous
               <ArrowUpRight
@@ -139,19 +157,25 @@ export default function Footer() {
         </div>
 
         {/* Bas de footer */}
-        <div className="mt-16 flex flex-col gap-4 border-t border-canvas/15 pt-8 text-xs text-ghost sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 grid gap-6 border-t border-canvas/15 pt-8 text-xs leading-relaxed text-ghost lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
           <div className="space-y-1">
             <p>© {year} MAL BARRÉ — {site.name}. Tous droits réservés.</p>
+            <p>SIREN : 949 290 092</p>
+            <p>
+              Déclaration d’activité enregistrée sous le numéro 11757613375
+              auprès du préfet de région d’Île-de-France.
+            </p>
+            <p>Cet enregistrement ne vaut pas agrément de l’État.</p>
             <p>Réalisé par Webfityou.</p>
           </div>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/mentions-legales" className="hover:text-canvas">
+          <div className="flex flex-wrap items-start gap-x-6 gap-y-1 lg:justify-end">
+            <Link href="/mentions-legales" className="inline-flex min-h-11 items-center hover:text-canvas focus-visible:outline-canvas">
               Mentions légales
             </Link>
-            <Link href="/politique-confidentialite" className="hover:text-canvas">
+            <Link href="/politique-confidentialite" className="inline-flex min-h-11 items-center hover:text-canvas focus-visible:outline-canvas">
               Politique de confidentialité
             </Link>
-            <Link href="/accessibilite" className="hover:text-canvas">
+            <Link href="/accessibilite" className="inline-flex min-h-11 items-center hover:text-canvas focus-visible:outline-canvas">
               Accessibilité
             </Link>
           </div>
