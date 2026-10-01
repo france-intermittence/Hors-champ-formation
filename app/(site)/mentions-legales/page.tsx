@@ -63,6 +63,23 @@ export default function MentionsLegalesPage() {
 
             <section>
               <h2 className="font-condensed text-xl font-semibold uppercase tracking-wide2 text-ink">
+                Organisme de formation
+              </h2>
+              <p className="mt-3">MAL BARRÉ — {site.name}</p>
+              <p className="mt-3">SIREN : 949 290 092</p>
+              <p className="mt-3">
+                Déclaration d’activité enregistrée sous le numéro 11757613375
+                auprès du préfet de région d’Île-de-France.
+              </p>
+              <p className="mt-3">Cet enregistrement ne vaut pas agrément de l’État.</p>
+              <p className="mt-3">
+                Hors Champ Formation bénéficie de la certification qualité Qualiopi
+                au titre de la catégorie d’action suivante : Actions de formation.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-condensed text-xl font-semibold uppercase tracking-wide2 text-ink">
                 Direction de la publication
               </h2>
               <p className="mt-3">
