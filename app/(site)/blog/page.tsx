@@ -20,6 +20,7 @@ import { pad2 } from "@/lib/utils";
 import JsonLd from "@/components/ui/JsonLd";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import Pagination from "@/components/ui/Pagination";
+import BlogSearch from "@/components/blog/BlogSearch";
 
 /** ISR : le contenu éditable depuis /admin est rafraîchi au plus tard 1 h après publication. */
 export const revalidate = 3600;
@@ -58,6 +59,13 @@ export default async function BlogPage() {
         subtitle="Conseils, retours d'expérience et ressources pour progresser en audiovisuel et développer votre regard."
         words={["APPRENDRE", "TRANSMETTRE", "CRÉER", "CADRAGE"]}
       />
+
+      {/* Recherche */}
+      <section className="bg-canvas py-10 lg:py-12">
+        <Container>
+          <BlogSearch />
+        </Container>
+      </section>
 
       {/* Article à la une */}
       <Section>
