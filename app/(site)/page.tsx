@@ -10,6 +10,8 @@ import TrustpilotWidget from "@/components/sections/TrustpilotWidget";
 import FAQAccordion from "@/components/sections/FAQAccordion";
 import CTASection from "@/components/sections/CTASection";
 import FormationCard from "@/components/cards/FormationCard";
+import HomeTeamPreview from "@/components/sections/HomeTeamPreview";
+import HomeStudioPreview from "@/components/sections/HomeStudioPreview";
 import CTAButton from "@/components/ui/CTAButton";
 import Reveal from "@/components/ui/Reveal";
 import { getFeaturedFormations } from "@/data/formations";
@@ -94,6 +96,9 @@ export default async function HomePage() {
           <StepTimeline steps={methodSteps} columns={4} />
         </div>
       </Section>
+
+      <HomeTeamPreview />
+      <HomeStudioPreview />
 
       {/* Chiffres */}
       <Section divider>
