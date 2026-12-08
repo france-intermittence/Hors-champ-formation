@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 
 const profiles = [
@@ -27,6 +27,16 @@ export default function ContactForm({ formations }: ContactFormProps) {
   const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const message = useRef<HTMLTextAreaElement>(null);
+
+  // Message prérempli depuis le planning (/contact?message=…), modifiable avant envoi.
+  useEffect(() => {
+    const preset = new URLSearchParams(window.location.search).get("message");
+    if (preset && message.current && !message.current.value) {
+      message.current.value = preset.slice(0, 500);
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -148,6 +158,7 @@ export default function ContactForm({ formations }: ContactFormProps) {
           Votre message *
         </label>
         <textarea
+          ref={message}
           id="message"
           name="message"
           required

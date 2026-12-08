@@ -85,7 +85,11 @@ export default async function FormationsPage() {
         title="Formations audiovisuelles à Paris"
         subtitle="Des formations concrètes et professionnalisantes pour maîtriser chaque étape de la création audiovisuelle, de la prise de vue à la postproduction."
         words={["FORMATION", "SON", "CADRAGE", "ÉCLAIRAGE", "TOURNAGE"]}
-      />
+      >
+        <CTAButton href="/planning" variant="secondary" arrow>
+          Voir le planning 2027
+        </CTAButton>
+      </PageHero>
 
       {/* Filtres + grille */}
       <Section>

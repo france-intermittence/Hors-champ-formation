@@ -52,7 +52,7 @@ export default function Header() {
         {/* Navigation desktop */}
         <nav
           aria-label="Navigation principale"
-          className="hidden items-center gap-8 lg:flex"
+          className="hidden items-center gap-5 lg:flex xl:gap-8"
         >
           {mainNav.map((item) => (
             <Link

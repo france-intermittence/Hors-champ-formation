@@ -36,6 +36,7 @@ export const financingLinks: { label: string; href: string }[] = [
 /** Navigation principale (header). */
 export const mainNav: NavItem[] = [
   { label: "Formations", href: "/formations" },
+  { label: "Planning", href: "/planning" },
   { label: "Méthode", href: "/methode" },
   { label: "Informations", href: "/financement" },
   { label: "Blog", href: "/blog" },
@@ -48,6 +49,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     title: "Formations",
     items: [
       { label: "Toutes les formations", href: "/formations" },
+      { label: "Planning 2027", href: "/planning" },
       { label: "Prêt à tourner", href: "/formations/pret-a-tourner" },
       { label: "Prêt à tourner + Étalonnage", href: "/formations/pret-a-tourner-etalonnage" },
       { label: "Parcours expert", href: "/formations/pret-a-tourner-postproduction" },

@@ -90,9 +90,16 @@ export interface Stat {
 
 export interface TeamMember {
   name: string;
+  /** Identifiant stable : ancre sur /methode et nom des fichiers photo. */
+  slug: string;
   role: string;
-  specialty: string;
+  bio: string;
+  /** Formations sur lesquelles la personne intervient. */
+  courses: string[];
+  /** Portrait noir & blanc affiché par défaut. */
   image?: string;
+  /** Portrait couleur révélé au survol. */
+  hoverImage?: string;
 }
 
 export interface PostSection {

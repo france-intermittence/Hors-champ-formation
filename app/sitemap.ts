@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { site } from "@/data/navigation";
 import { getAllFormationSlugs } from "@/data/formations";
 import { getAllPostSlugs, getBlogPageCount } from "@/data/posts";
+import { team } from "@/data/team";
+import { gumpPhotos } from "@/data/gump";
 
 /** ISR : le contenu éditable depuis /admin est rafraîchi au plus tard 1 h après publication. */
 export const revalidate = 3600;
@@ -10,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "",
     "/formations",
+    "/planning",
     "/methode",
     "/financement",
     "/temoignages",
@@ -22,6 +25,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${site.url}${path}`,
     changeFrequency: "monthly" as const,
     priority: path === "" ? 1 : 0.8,
+    // Portraits des formateurs déclarés pour Google Images.
+    ...(path === "/methode"
+      ? {
+          images: [
+            ...team.flatMap((m) => (m.image ? [`${site.url}${m.image}`] : [])),
+            ...gumpPhotos.map((p) => `${site.url}${p.src}`),
+          ],
+        }
+      : {}),
   }));
 
   const formationSlugs = await getAllFormationSlugs();

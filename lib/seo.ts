@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/data/navigation";
-import type { Formation } from "@/types";
+import type { Formation, TeamMember } from "@/types";
 
 const titleTemplate = (title: string) => `${title} — ${site.name}`;
 
@@ -88,6 +88,23 @@ export function websiteJsonLd() {
     name: site.name,
     inLanguage: "fr-FR",
     publisher: { "@id": `${site.url}/#organization` },
+  };
+}
+
+/** Donnée structurée Person pour chaque formateur (page /methode). */
+export function teamJsonLd(members: TeamMember[]) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": members.map((m) => ({
+      "@type": "Person",
+      "@id": `${site.url}/methode#${m.slug}`,
+      name: m.name,
+      jobTitle: m.role,
+      description: m.bio,
+      url: `${site.url}/methode#${m.slug}`,
+      ...(m.image ? { image: `${site.url}${m.image}` } : {}),
+      worksFor: { "@id": `${site.url}/#organization` },
+    })),
   };
 }
 
