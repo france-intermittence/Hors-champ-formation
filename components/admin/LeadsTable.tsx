@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Download, Trash2 } from "lucide-react";
 import { formatDate } from "@/lib/utils";
+import LeadDialog from "@/components/admin/LeadDialog";
 
 export interface LeadRow {
   id: string;
@@ -16,9 +17,10 @@ export interface LeadRow {
   formation_slug: string | null;
   message: string;
   status: "new" | "contacted" | "archived";
+  source_path: string | null;
 }
 
-const statusLabels: Record<LeadRow["status"], string> = {
+export const statusLabels: Record<LeadRow["status"], string> = {
   new: "Nouveau",
   contacted: "Contacté",
   archived: "Archivé",
@@ -52,10 +54,32 @@ function toCsv(rows: LeadRow[]): string {
   return [headers.map(escape).join(","), ...lines].join("\n");
 }
 
-export default function LeadsTable({ leads }: { leads: LeadRow[] }) {
+export default function LeadsTable({
+  leads,
+  formationTitles = {},
+}: {
+  leads: LeadRow[];
+  formationTitles?: Record<string, string>;
+}) {
   const router = useRouter();
   const [filter, setFilter] = useState<"all" | LeadRow["status"]>("all");
   const [pendingId, setPendingId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
+  // Dérivé de la liste : la fiche suit les mises à jour et se ferme si le lead est supprimé.
+  const openLead = leads.find((l) => l.id === openId);
+
+  // Ouverture directe depuis le tableau de bord (/admin/leads?lead=…).
+  useEffect(() => {
+    setOpenId(new URLSearchParams(window.location.search).get("lead"));
+  }, []);
+
+  const closeLead = () => {
+    setOpenId(null);
+    if (window.location.search) window.history.replaceState(null, "", window.location.pathname);
+  };
+
+  const formationTitle = (slug: string | null) =>
+    slug ? formationTitles[slug] ?? slug : "Je ne sais pas encore";
 
   const counts = useMemo(() => {
     return leads.reduce(
@@ -150,11 +174,23 @@ export default function LeadsTable({ leads }: { leads: LeadRow[] }) {
             </thead>
             <tbody>
               {filtered.map((lead) => (
-                <tr key={lead.id} className="border-b border-line align-top last:border-b-0">
+                <tr
+                  key={lead.id}
+                  onClick={(e) => {
+                    // Les liens, listes et boutons de la ligne gardent leur propre action.
+                    if (!(e.target as HTMLElement).closest("a, button, select")) setOpenId(lead.id);
+                  }}
+                  className="cursor-pointer border-b border-line align-top transition-colors last:border-b-0 hover:bg-canvas"
+                >
                   <td className="px-5 py-4">
-                    <p className="font-medium text-ink">
+                    <button
+                      type="button"
+                      onClick={() => setOpenId(lead.id)}
+                      aria-haspopup="dialog"
+                      className="block text-left font-medium text-ink underline-offset-4 hover:underline"
+                    >
                       {lead.firstname} {lead.lastname}
-                    </p>
+                    </button>
                     <a href={`mailto:${lead.email}`} className="block text-muted hover:text-ink">
                       {lead.email}
                     </a>
@@ -162,7 +198,7 @@ export default function LeadsTable({ leads }: { leads: LeadRow[] }) {
                   </td>
                   <td className="px-5 py-4 text-muted">
                     {lead.profile && <p>{lead.profile}</p>}
-                    {lead.formation_slug && <p className="font-mono text-xs">{lead.formation_slug}</p>}
+                    {lead.formation_slug && <p className="text-xs">{formationTitle(lead.formation_slug)}</p>}
                   </td>
                   <td className="max-w-xs px-5 py-4 text-muted">
                     <p className="line-clamp-3">{lead.message}</p>
@@ -198,6 +234,18 @@ export default function LeadsTable({ leads }: { leads: LeadRow[] }) {
             </tbody>
           </table>
         </div>
+      )}
+
+      {openLead && (
+        <LeadDialog
+          key={openLead.id}
+          lead={openLead}
+          formationTitle={formationTitle(openLead.formation_slug)}
+          pending={pendingId === openLead.id}
+          onClose={closeLead}
+          onStatus={(status) => updateStatus(openLead.id, status)}
+          onDelete={() => handleDelete(openLead.id)}
+        />
       )}
     </div>
   );

@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import ContactBubble from "@/components/layout/ContactBubble";
 import CookieConsent from "@/components/ui/CookieConsent";
 import JsonLd from "@/components/ui/JsonLd";
 import AnalyticsTracker from "@/components/analytics/AnalyticsTracker";
@@ -21,6 +22,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Header />
       <main id="contenu">{children}</main>
       <Footer />
+      <ContactBubble />
       <CookieConsent />
       <AnalyticsTracker />
     </>

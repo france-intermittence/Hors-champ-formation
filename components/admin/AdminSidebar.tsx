@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Users, Newspaper, GraduationCap } from "lucide-react";
+import { LayoutDashboard, Users, Newspaper, GraduationCap, BarChart3 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import LogoutButton from "@/components/admin/LogoutButton";
 
@@ -13,6 +13,7 @@ interface AdminSidebarProps {
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/leads", label: "Leads", icon: Users },
+  { href: "/admin/statistiques", label: "Statistiques", icon: BarChart3 },
   { href: "/admin/blog", label: "Blog", icon: Newspaper },
   { href: "/admin/formations", label: "Formations", icon: GraduationCap },
 ];
