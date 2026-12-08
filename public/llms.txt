@@ -8,27 +8,37 @@
 ## Formations (3 blocs, 7 formats)
 
 ### Formations principales
-- [Prêt à tourner](https://www.horschamp-formation.fr/formations/pret-a-tourner): tournage + postproduction (sans étalonnage) — 64 h — 2 990 €.
-- [Prêt à tourner + Étalonnage](https://www.horschamp-formation.fr/formations/pret-a-tourner-etalonnage): formation complète + étalonnage — 80 h — 3 690 €.
+- [Prêt à tourner](https://horschamp-formation.fr/formations/pret-a-tourner): tournage + postproduction (sans étalonnage) — 64 h — 2 990 €.
+- [Prêt à tourner + Étalonnage](https://horschamp-formation.fr/formations/pret-a-tourner-etalonnage): formation complète + étalonnage — 80 h — 3 690 €.
 
 ### Parcours expert
-- [Prêt à tourner + 24h Postproduction](https://www.horschamp-formation.fr/formations/pret-a-tourner-postproduction): parcours expert sur 4 mois — 104 h — 4 990 €.
+- [Prêt à tourner + 24h Postproduction](https://horschamp-formation.fr/formations/pret-a-tourner-postproduction): parcours expert sur 4 mois — 104 h — 4 990 €.
 
 ### Modules d'entrée
-- [Technique plateau](https://www.horschamp-formation.fr/formations/technique-plateau): cadrage, lumière, prise de son — 3 jours — 1 290 €.
-- [Technique plateau + Tournage](https://www.horschamp-formation.fr/formations/technique-plateau-tournage): approfondissement + projet filmé — 4 jours — 1 890 €.
-- [Postproduction](https://www.horschamp-formation.fr/formations/postproduction): montage image et son, export — 24 h — 1 290 €.
-- [Postproduction + Étalonnage](https://www.horschamp-formation.fr/formations/postproduction-etalonnage): montage avancé + DaVinci Resolve — 40 h — 1 890 €.
+- [Technique plateau](https://horschamp-formation.fr/formations/technique-plateau): cadrage, lumière, prise de son — 3 jours — 1 290 €.
+- [Technique plateau + Tournage](https://horschamp-formation.fr/formations/technique-plateau-tournage): approfondissement + projet filmé — 4 jours — 1 890 €.
+- [Postproduction](https://horschamp-formation.fr/formations/postproduction): montage image et son, export — 24 h — 1 290 €.
+- [Postproduction + Étalonnage](https://horschamp-formation.fr/formations/postproduction-etalonnage): montage avancé + DaVinci Resolve — 40 h — 1 890 €.
+
+## Formations au planning 2027 (prévisionnel)
+TP Monteur, Parcours Vidéaste (semaine ou samedi), Étalonnage, Chef op, Podcast,
+Photo argentique, Photo numérique, Accompagnement écriture, Bande démo, et
+initiations à l'écriture, à la production et à l'acting. Dates et horaires :
+https://horschamp-formation.fr/planning
 
 ## Pages clés
-- [Toutes les formations](https://www.horschamp-formation.fr/formations)
-- [Notre pédagogie](https://www.horschamp-formation.fr/methode): apprendre par la pratique.
-- [Financement & inscription](https://www.horschamp-formation.fr/financement): CPF, France Travail, AFDAS, OPCO, financement personnel.
-- [Témoignages](https://www.horschamp-formation.fr/temoignages)
-- [Contact](https://www.horschamp-formation.fr/contact)
-- [Blog](https://www.horschamp-formation.fr/blog): conseils et ressources audiovisuelles.
+- [Toutes les formations](https://horschamp-formation.fr/formations)
+- [Planning des formations 2027](https://horschamp-formation.fr/planning): calendrier prévisionnel de février à juillet 2027.
+- [Notre pédagogie](https://horschamp-formation.fr/methode): apprendre par la pratique.
+- [Formateurs](https://horschamp-formation.fr/methode#formateurs): professionnels en activité.
+- [Studio partenaire Gump](https://horschamp-formation.fr/methode#gump): studio de post-production à Paris.
+- [Financement & inscription](https://horschamp-formation.fr/financement): CPF, France Travail, AFDAS, OPCO, financement personnel.
+- [Témoignages](https://horschamp-formation.fr/temoignages)
+- [Contact](https://horschamp-formation.fr/contact)
+- [Blog](https://horschamp-formation.fr/blog): conseils et ressources audiovisuelles.
 
 ## Informations
 - Lieu : Paris, France — formations 100 % en présentiel.
 - Public : créateurs de contenu, vidéastes indépendants, profils en reconversion, débutants motivés, professionnels de l'audiovisuel.
-- Contact : contact@horschamp-formation.fr
+- Contact : contact@horschamp-formation.fr — 07 77 32 52 43
+- Adresse : 9 rue Victor Segalen, 75020 Paris
