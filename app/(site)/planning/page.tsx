@@ -5,6 +5,8 @@ import CTASection from "@/components/sections/CTASection";
 import PlanningExplorer from "@/components/planning/PlanningExplorer";
 import JsonLd from "@/components/ui/JsonLd";
 import { planningCourses } from "@/data/planning";
+import { getAllFormations } from "@/data/formations";
+import { formatFormationPrice } from "@/lib/utils";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -20,7 +22,14 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-export default function PlanningPage() {
+/** ISR : tarifs et fiches suivent le catalogue (modifiable depuis /admin), rafraîchis au plus tard 1 h après. */
+export const revalidate = 3600;
+
+export default async function PlanningPage() {
+  const catalog = Object.fromEntries(
+    (await getAllFormations()).map((f) => [f.slug, { price: formatFormationPrice(f), href: `/formations/${f.slug}` }]),
+  );
+
   return (
     <>
       <JsonLd
@@ -36,7 +45,7 @@ export default function PlanningPage() {
         words={["FILMER", "MONTER", "ÉCOUTER"]}
       />
       <Section>
-        <PlanningExplorer />
+        <PlanningExplorer catalog={catalog} />
       </Section>
 
       {/* Récapitulatif lisible sans interaction (référencement, impression). */}

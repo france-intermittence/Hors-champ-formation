@@ -1,10 +1,13 @@
 // Types partagés du site Hors Champ Formation
 
-/** Les 3 blocs pédagogiques du catalogue (= « types » de formation). */
+/** Les rubriques du catalogue, dans l'ordre de fabrication d'un film (brochure 2027). */
 export type FormationCategory =
-  | "Formation principale"
-  | "Parcours expert"
-  | "Module d'entrée";
+  | "Parcours"
+  | "Récit"
+  | "Captation"
+  | "Postproduction"
+  | "Photo"
+  | "Acting";
 
 export type FormationLevel =
   | "Débutant"
@@ -36,6 +39,14 @@ export interface Formation {
   durationDays: number;
   /** Prix en euros. Laisser vide (undefined) → affichage « Nous consulter ». */
   price?: number;
+  /** Texte affiché à la place du prix quand il y a plusieurs tarifs, ex. "490 € / 890 €". */
+  priceLabel?: string;
+  /** « Pour qui » : public visé, en une phrase. */
+  audience?: string;
+  /** Prérequis, ex. "Savoir utiliser un ordinateur." */
+  prerequisites?: string;
+  /** Places par session, ex. "6" ou "6 en semaine, 8 le samedi". */
+  places?: string;
   /** Public visé */
   level: FormationLevel;
   format: string;
@@ -89,8 +100,13 @@ export interface Stat {
 }
 
 export interface TeamMember {
+  /** Nom complet : réservé au code (données structurées, nom des fichiers). Jamais affiché sur le site. */
   name: string;
-  /** Identifiant stable : ancre sur /methode et nom des fichiers photo. */
+  /** Seul nom visible sur le site. */
+  firstName: string;
+  /** Ancre sur /methode, construite sur le prénom. */
+  anchor: string;
+  /** Identifiant stable (données structurées, nom des fichiers photo). */
   slug: string;
   role: string;
   bio: string;

@@ -22,7 +22,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = buildMetadata({
   title: "Formations audiovisuelles à Paris",
   description:
-    "Toutes nos formations audiovisuelles en présentiel à Paris : cadrage, lumière, prise de son, tournage, montage, mixage, étalonnage et parcours complets.",
+    "Les formations 2027 de Hors Champ au Studio GUMP, à Paris : parcours vidéaste et monteur, écriture, chef opérateur, podcast vidéo, étalonnage, photo et jeu face caméra. De 390 € à 4 990 €.",
   path: "/formations",
   keywords: [
     "formation audiovisuelle Paris",
@@ -40,34 +40,34 @@ const recommendedPaths = [
   {
     title: "Réalisateur",
     description:
-      "Maîtrisez l'image, le son et la direction pour porter vos projets de bout en bout.",
-    href: "/formations/pret-a-tourner-postproduction",
-    formations: "Parcours expert · 104 h · 4 990 €",
+      "Écrivez votre projet, puis apprenez à le préparer, le tourner et le monter.",
+    href: "/formations/parcours-auteur-realisateur",
+    formations: "Parcours Auteur-Réalisateur · 104 h · 3 990 €",
   },
   {
     title: "Vidéaste indépendant",
     description:
-      "Devenez autonome sur toute la chaîne, de la captation à la livraison.",
-    href: "/formations/pret-a-tourner",
-    formations: "Prêt à tourner · 64 h · 2 990 €",
+      "Devenez autonome sur toute la chaîne, du son et de la lumière jusqu'au montage.",
+    href: "/formations/parcours-videaste",
+    formations: "Parcours Vidéaste · 64 h · 2 990 €",
   },
   {
-    title: "Débutant motivé",
+    title: "Monteur",
     description:
-      "Posez des bases solides avec un module d'entrée court et concret.",
-    href: "/formations/technique-plateau",
-    formations: "Technique plateau · 3 jours · 1 290 €",
+      "Trois semaines consacrées au montage, au son et à l'étalonnage.",
+    href: "/formations/parcours-monteur",
+    formations: "Parcours Monteur · 120 h · 4 990 €",
   },
 ];
 
 const chooseSteps: Step[] = [
   { title: "Définissez votre objectif", description: "Projet personnel, reconversion, montée en compétence : tout part de là." },
-  { title: "Choisissez la bonne durée", description: "Du module court au parcours complet, selon votre disponibilité." },
-  { title: "Vérifiez les prérequis", description: "La plupart de nos formations sont accessibles aux débutants motivés." },
+  { title: "Choisissez la bonne durée", description: "De 8 heures à 120 heures, en soirée, en semaine ou le week-end." },
+  { title: "Vérifiez les prérequis", description: "Ouvert sans condition de diplôme ni d'expérience : la plupart demandent seulement de savoir utiliser un ordinateur." },
   { title: "Parlez-nous de votre projet", description: "Un échange suffit pour valider le parcours le plus adapté." },
 ];
 
-const financingOptions = ["CPF", "France Travail", "AFDAS", "OPCO", "Financement personnel"];
+const financingOptions = ["AFDAS", "OPCO", "France Travail", "Employeur", "Autofinancement en 4 fois"];
 
 export default async function FormationsPage() {
   const formations = await getAllFormations();
@@ -102,7 +102,7 @@ export default async function FormationsPage() {
           label="Parcours recommandés"
           index="·"
           title={<>Quel profil êtes-vous ?</>}
-          intro="Trois parcours types pour vous orienter selon votre objectif professionnel."
+          intro="Trois parcours pour vous orienter selon votre objectif."
         />
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {recommendedPaths.map((path) => (

@@ -1,7 +1,11 @@
 import type { TeamMember } from "@/types";
+import { slugify } from "@/lib/utils";
 
-/** Formateurs de Hors Champ Formation. Sans photo, la page affiche un cadre avec le prénom. */
-const members: TeamMember[] = [
+/**
+ * Formateurs de Hors Champ Formation. Sans photo, la page affiche un cadre avec le prénom.
+ * Le nom complet (`name`) reste dans le code pour le référencement ; le site n'affiche que le prénom.
+ */
+const members: Omit<TeamMember, "firstName" | "anchor">[] = [
   {
     name: "Solal Elmosnino",
     slug: "solal-elmosnino",
@@ -16,7 +20,7 @@ const members: TeamMember[] = [
     slug: "victor-affagard",
     role: "Réalisateur et scénariste",
     bio: "Je suis réalisateur et scénariste depuis 7 ans. J’ai participé à des ateliers de direction et de training d’acteurs, et j’en ai dirigé. Avec cette initiation, je veux faire découvrir le jeu réaliste au cinéma à ceux qui sont curieux de l’essayer.",
-    courses: ["Init. Acting"],
+    courses: ["Initiation Jeu face caméra"],
     image: "/formateurs/victor-affagard-formateur-hors-champ.webp",
     hoverImage: "/formateurs/victor-affagard-formateur-hors-champ-couleur.webp",
   },
@@ -25,7 +29,7 @@ const members: TeamMember[] = [
     slug: "louis-berthier-castello",
     role: "Scénariste",
     bio: "Je suis scénariste de fiction depuis 2023, pour la télévision, le cinéma et l’animation. Mon cours d’écriture est un véritable atelier : une première approche théorique, puis le métier dans les conditions du réel et des dynamiques d’aujourd’hui.",
-    courses: ["Init. Écriture", "Accompagnement Écriture"],
+    courses: ["Initiation Écriture de scénario", "Atelier scénaristique"],
     image: "/formateurs/louis-berthier-castello-formateur-hors-champ.webp",
     hoverImage: "/formateurs/louis-berthier-castello-formateur-hors-champ-couleur.webp",
   },
@@ -34,7 +38,7 @@ const members: TeamMember[] = [
     slug: "alexis-bron",
     role: "Producteur",
     bio: "Je suis producteur. J’ai passé dix ans chez R&G Productions et TF1, sur des programmes comme « Burger Quiz », « Que sont-ils devenus ? », « Flavie en France » et le Ballon d’Or.",
-    courses: ["Init. Production"],
+    courses: ["Initiation Production"],
     image: "/formateurs/alexis-bron-formateur-hors-champ.webp",
     hoverImage: "/formateurs/alexis-bron-formateur-hors-champ-couleur.webp",
   },
@@ -43,7 +47,7 @@ const members: TeamMember[] = [
     slug: "matteo-comby",
     role: "Ingénieur du son",
     bio: "Ingénieur du son diplômé de l’ESRA, je suis responsable son du Ramy Ciné Club et des podcasts « Flop » et « Les Gaffeurs » à la SACD. Je travaille en tournage, en studio et au mixage : courts-métrages, dont un pour Arte, la mini-série Netflix « Soleil noir », publicités et concerts.",
-    courses: ["Podcast", "Parcours Vidéaste"],
+    courses: ["Podcast vidéo", "Parcours Vidéaste"],
     image: "/formateurs/matteo-comby-formateur-hors-champ.webp",
     hoverImage: "/formateurs/matteo-comby-formateur-hors-champ-couleur.webp",
   },
@@ -66,7 +70,7 @@ const members: TeamMember[] = [
     slug: "jonathan-figoli",
     role: "Réalisation et post-production",
     bio: "Diplômé en audiovisuel en 2006, je travaille entre le plateau et la post-production. J’ai été assistant réalisateur sur des publicités TV et web et des films institutionnels, et je réalise mes propres vidéos : une centaine de formats courts que j’écris, filme et produis pour YouTube et TikTok. Formé à la réalisation et à l’écriture de fiction, je maîtrise Premiere Pro, DaVinci Resolve et Pro Tools, et je signe le son et la musique de films publicitaires (Pierre Fabre, Carrefour, Décathlon), de jeux vidéo et d’un documentaire.",
-    courses: ["TP Monteur", "Parcours Vidéaste"],
+    courses: ["Parcours Monteur", "Parcours Vidéaste"],
   },
   {
     name: "Ary Hougron",
@@ -91,11 +95,16 @@ const members: TeamMember[] = [
     slug: "paco-wiser",
     role: "Directeur de la photographie",
     bio: "Directeur de la photographie, j’ai 40 ans d’expérience derrière la caméra et j’enseigne l’image et le cinéma à l’EICAR. Je transmets la lumière, le cadre et la conduite d’une équipe sur un plateau, pour traduire en images les intentions d’un réalisateur. J’aide aussi les comédiens à exister dans le cadre et à préparer une scène pour un casting.",
-    courses: ["Chef op", "Bande démo"],
+    courses: ["Chef opérateur Alexa Mini", "Bande démo comédien"],
     image: "/formateurs/paco-wiser-formateur-hors-champ.webp",
     hoverImage: "/formateurs/paco-wiser-formateur-hors-champ-couleur.webp",
   },
 ];
 
 /** Les profils sans photo passent en fin de liste ; l’ordre est conservé dans chaque groupe. */
-export const team = [...members].sort((a, b) => Number(!a.image) - Number(!b.image));
+export const team: TeamMember[] = members
+  .map((m) => {
+    const firstName = m.name.split(" ")[0];
+    return { ...m, firstName, anchor: slugify(firstName) };
+  })
+  .sort((a, b) => Number(!a.image) - Number(!b.image));

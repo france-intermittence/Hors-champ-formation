@@ -62,7 +62,7 @@ export default function FinancementPage() {
           title={<>Solutions de financement</>}
           intro="Selon votre profil, plusieurs dispositifs peuvent être mobilisés. Nous vous aidons à identifier le bon."
         />
-        <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {financingSolutions.map((sol, i) => (
             <Reveal key={sol.title} delay={i * 80} className="flex flex-col bg-paper p-6 lg:p-8">
               <span className="font-mono text-xs tracking-wide2 text-muted">
@@ -76,6 +76,8 @@ export default function FinancementPage() {
               </p>
             </Reveal>
           ))}
+          {/* Complète la dernière ligne de la grille (5 solutions). */}
+          <div aria-hidden className="hidden bg-paper sm:block" />
         </div>
       </Section>
 

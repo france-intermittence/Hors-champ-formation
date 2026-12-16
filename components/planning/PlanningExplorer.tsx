@@ -63,7 +63,10 @@ const ctaClass =
   "group inline-flex w-full items-center justify-center gap-3 border border-ink bg-ink px-6 py-4 font-condensed text-sm font-semibold uppercase tracking-wide2 text-canvas transition-colors hover:bg-transparent hover:text-ink";
 const eyebrow = "font-mono text-xs uppercase tracking-wide2 text-muted";
 
-export default function PlanningExplorer() {
+/** Tarif et fiche de chaque formation, tirés du catalogue (par `slug` de formation). */
+export type PlanningCatalog = Record<string, { price: string; href: string }>;
+
+export default function PlanningExplorer({ catalog = {} }: { catalog?: PlanningCatalog }) {
   const [month, setMonth] = useState(0);
   const [course, setCourse] = useState<string | null>(null);
   const [date, setDate] = useState<string | null>(null);
@@ -334,6 +337,7 @@ export default function PlanningExplorer() {
                   ["Rythme", selected.rhythm],
                   ["Lieu", selected.room],
                   ["Places", selected.places],
+                  ...(catalog[selected.slug] ? [["Tarif", catalog[selected.slug].price]] : []),
                 ].map(([term, value]) => (
                   <div key={term} className="grid grid-cols-[4.5rem_1fr] gap-3">
                     <dt className={eyebrow}>{term}</dt>
@@ -347,8 +351,8 @@ export default function PlanningExplorer() {
                       {trainers.map((m, i) => (
                         <span key={m.slug}>
                           {i > 0 && ", "}
-                          <a href={`/methode#${m.slug}`} className="underline underline-offset-4">
-                            {m.name}
+                          <a href={`/methode#${m.anchor}`} className="underline underline-offset-4">
+                            {m.firstName}
                           </a>
                         </span>
                       ))}
@@ -356,6 +360,15 @@ export default function PlanningExplorer() {
                   </div>
                 )}
               </dl>
+
+              {catalog[selected.slug] && (
+                <a
+                  href={catalog[selected.slug].href}
+                  className="mt-5 inline-flex items-center gap-2 font-condensed text-sm font-semibold uppercase tracking-wide2 underline underline-offset-4 hover:text-muted"
+                >
+                  Voir la fiche formation <ArrowRight className="h-4 w-4" aria-hidden />
+                </a>
+              )}
 
               <p className={cn(eyebrow, "mt-6 border-t border-line pt-5")}>Choisissez vos dates</p>
               <ul className="mt-3 space-y-2">

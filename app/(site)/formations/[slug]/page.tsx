@@ -12,6 +12,8 @@ import {
   Users,
   Clock,
   Accessibility,
+  ListChecks,
+  Armchair,
 } from "lucide-react";
 import {
   getFormationBySlug,
@@ -32,7 +34,7 @@ import FormationSummaryCard from "@/components/formation/FormationSummaryCard";
 import TestimonialQuote from "@/components/sections/TestimonialQuote";
 import CTASection from "@/components/sections/CTASection";
 import StickyMobileCTA from "@/components/layout/StickyMobileCTA";
-import { formatPrice } from "@/lib/utils";
+import { formatFormationPrice } from "@/lib/utils";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -57,7 +59,7 @@ export async function generateMetadata({
 
   return buildMetadata({
     title: `Formation ${formation.title}`,
-    description: `${formation.subtitle} ${formation.category} en présentiel à Paris — ${formation.duration}, ${formatPrice(formation.price)}.`,
+    description: `${formation.subtitle} ${formation.category} en présentiel à Paris — ${formation.duration}, ${formatFormationPrice(formation)}.`,
     path: `/formations/${formation.slug}`,
     keywords: [
       `formation ${formation.title.toLowerCase()}`,
@@ -70,10 +72,10 @@ export async function generateMetadata({
 
 /** Piliers de marque (communs à toutes les formations). */
 const PILLARS = [
-  { icon: Aperture, title: "Maîtrise complète", desc: "Caméra, lumière, son, postproduction" },
-  { icon: Clapperboard, title: "Conditions réelles", desc: "Plateau, matériel pro, contraintes" },
-  { icon: UserCheck, title: "Encadrement pro", desc: "Formateurs en activité" },
-  { icon: Film, title: "Projet final", desc: "Image exploitable, résultat concret" },
+  { icon: Aperture, title: "Petits groupes", desc: "5 à 8 stagiaires, chacun pratique" },
+  { icon: Clapperboard, title: "Matériel pro", desc: "Au Studio GUMP, Paris 20e" },
+  { icon: UserCheck, title: "Formateurs en activité", desc: "Ils exercent le métier qu'ils enseignent" },
+  { icon: Film, title: "Projet final", desc: "Un résultat concret, évalué" },
 ];
 
 function DetailBlock({
@@ -108,7 +110,9 @@ export default async function FormationDetailPage({ params }: PageProps) {
   const practical = [
     { icon: CalendarClock, label: "Rythme", value: formation.rhythm },
     { icon: MapPin, label: "Lieu", value: formation.place ?? formation.location },
-    { icon: Users, label: "Public visé", value: formation.level },
+    { icon: Users, label: "Public visé", value: formation.audience ?? formation.level },
+    ...(formation.prerequisites ? [{ icon: ListChecks, label: "Prérequis", value: formation.prerequisites }] : []),
+    ...(formation.places ? [{ icon: Armchair, label: "Places par session", value: formation.places }] : []),
     { icon: Clock, label: "Délai d'accès", value: formation.accessDelay },
   ];
 
@@ -161,7 +165,7 @@ export default async function FormationDetailPage({ params }: PageProps) {
               </p>
               <div className="mt-8 flex items-baseline gap-4">
                 <span className="font-display text-5xl uppercase leading-none">
-                  {formatPrice(formation.price)}
+                  {formatFormationPrice(formation)}
                 </span>
                 <span className="font-mono text-sm text-muted">
                   {formation.duration} · {formation.format}
@@ -225,7 +229,7 @@ export default async function FormationDetailPage({ params }: PageProps) {
                 <IconList items={formation.objectives} columns={2} />
               </DetailBlock>
 
-              <DetailBlock index="02" label="Contenu" title="Le programme détaillé">
+              <DetailBlock index="02" label="Contenu" title="Le déroulé">
                 <IconList items={formation.content} columns={2} />
               </DetailBlock>
 
@@ -296,7 +300,7 @@ export default async function FormationDetailPage({ params }: PageProps) {
       <StickyMobileCTA
         label="S'inscrire"
         href="/contact"
-        hint={formatPrice(formation.price)}
+        hint={formatFormationPrice(formation)}
       />
 
       {/* Marge basse pour ne pas masquer le contenu derrière le CTA mobile collant */}

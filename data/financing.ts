@@ -29,31 +29,37 @@ export const inscriptionSteps: Step[] = [
   },
 ];
 
-/** Solutions de financement. */
+/** Solutions de financement (brochure 2027). Un seul prix, quel que soit le financement. */
 export const financingSolutions: FinancingSolution[] = [
   {
-    tag: "Particuliers",
-    title: "Financement personnel",
+    tag: "Professionnels de l'audiovisuel",
+    title: "AFDAS",
     description:
-      "Réglez votre formation directement, avec la possibilité d'un paiement échelonné en plusieurs fois.",
+      "Pour les professionnels de la culture et de l'audiovisuel. Nous vous aidons à monter votre dossier.",
   },
   {
     tag: "Salariés",
-    title: "Financement entreprise",
+    title: "OPCO",
     description:
-      "Votre employeur ou son opérateur de compétences peut prendre en charge tout ou partie de la formation.",
+      "Pour les salariés, via leur opérateur de compétences. Nous vous aidons à monter votre dossier.",
   },
   {
-    tag: "Dispositifs",
-    title: "Organismes partenaires",
+    tag: "Demandeurs d'emploi",
+    title: "France Travail",
     description:
-      "Selon votre profil, plusieurs dispositifs publics et professionnels peuvent contribuer au financement.",
+      "Pour les demandeurs d'emploi. Nous vous aidons à monter votre dossier.",
   },
   {
-    tag: "Flexibilité",
-    title: "Paiement en plusieurs fois",
+    tag: "Entreprises",
+    title: "Employeur",
     description:
-      "Étalez le coût de votre formation sur plusieurs mensualités, sans complexité administrative.",
+      "Votre employeur peut financer la formation dans le cadre de son plan de développement des compétences.",
+  },
+  {
+    tag: "Particuliers",
+    title: "Autofinancement",
+    description:
+      "Réglez votre formation vous-même, jusqu'à 4 fois sans frais.",
   },
 ];
 

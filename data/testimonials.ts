@@ -13,7 +13,7 @@ export const testimonials: Testimonial[] = [
     name: "Camille Rivet",
     role: "Créatrice de contenu",
     rating: 5,
-    formation: "Prêt à tourner",
+    formation: "Parcours Vidéaste",
   },
   {
     quote:
@@ -21,7 +21,7 @@ export const testimonials: Testimonial[] = [
     name: "Yanis Berrada",
     role: "Vidéaste indépendant",
     rating: 5,
-    formation: "Prêt à tourner + Étalonnage",
+    formation: "Parcours Vidéaste + Étalonnage",
   },
   {
     quote:
@@ -29,7 +29,7 @@ export const testimonials: Testimonial[] = [
     name: "Sophie Marchand",
     role: "En reconversion",
     rating: 5,
-    formation: "Technique plateau",
+    formation: "Parcours Vidéaste",
   },
   {
     quote:
@@ -37,7 +37,7 @@ export const testimonials: Testimonial[] = [
     name: "Thomas Lefèvre",
     role: "Réalisateur émergent",
     rating: 5,
-    formation: "Technique plateau + Tournage",
+    formation: "Parcours Vidéaste",
   },
   {
     quote:
@@ -45,7 +45,7 @@ export const testimonials: Testimonial[] = [
     name: "Inès Caron",
     role: "Journaliste reporter d'images",
     rating: 5,
-    formation: "Technique plateau",
+    formation: "Parcours Vidéaste",
   },
   {
     quote:
@@ -53,7 +53,7 @@ export const testimonials: Testimonial[] = [
     name: "Marc Aubry",
     role: "Monteur",
     rating: 5,
-    formation: "Postproduction + Étalonnage",
+    formation: "Parcours Monteur",
   },
 ];
 

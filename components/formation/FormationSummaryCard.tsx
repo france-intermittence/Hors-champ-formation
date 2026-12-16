@@ -1,7 +1,7 @@
-import { Clock, MapPin, BarChart3, Monitor, Download, Tag } from "lucide-react";
+import { Clock, MapPin, BarChart3, Monitor, Download, Tag, Users } from "lucide-react";
 import type { Formation } from "@/types";
 import CTAButton from "@/components/ui/CTAButton";
-import { formatPrice } from "@/lib/utils";
+import { formatFormationPrice } from "@/lib/utils";
 
 interface FormationSummaryCardProps {
   formation: Formation;
@@ -12,11 +12,12 @@ export default function FormationSummaryCard({
   formation,
 }: FormationSummaryCardProps) {
   const rows = [
-    { icon: Tag, label: "Tarif", value: formatPrice(formation.price) },
+    { icon: Tag, label: "Tarif", value: formatFormationPrice(formation) },
     { icon: Clock, label: "Durée", value: formation.duration },
     { icon: MapPin, label: "Lieu", value: formation.location },
     { icon: BarChart3, label: "Niveau", value: formation.level },
     { icon: Monitor, label: "Format", value: formation.format },
+    ...(formation.places ? [{ icon: Users, label: "Places", value: formation.places }] : []),
   ];
 
   return (

@@ -2,29 +2,42 @@
 
 > Organisme de formation audiovisuelle en présentiel à Paris. Formations
 > orientées pratique et terrain : tournage, cadrage, lumière, prise de son,
-> montage, mixage, étalonnage et postproduction. Petits groupes, formateurs en
-> activité, matériel professionnel. « Ce que vous ne voyez pas fait la différence. »
+> montage, mixage, étalonnage et postproduction. Petits groupes (5 à 8 stagiaires), formateurs en
+> activité, matériel professionnel au Studio GUMP (Paris 20e). « Ce que vous ne voyez pas fait la différence. »
 
-## Formations (3 blocs, 7 formats)
+## Formations 2027 (15 formations, tarifs nets de taxes)
 
-### Formations principales
-- [Prêt à tourner](https://horschamp-formation.fr/formations/pret-a-tourner): tournage + postproduction (sans étalonnage) — 64 h — 2 990 €.
-- [Prêt à tourner + Étalonnage](https://horschamp-formation.fr/formations/pret-a-tourner-etalonnage): formation complète + étalonnage — 80 h — 3 690 €.
+### Parcours
+- [Parcours Vidéaste](https://horschamp-formation.fr/formations/parcours-videaste): son, lumière, cadre, tournage et postproduction — 64 h — 2 990 €.
+- [Parcours Vidéaste + Étalonnage](https://horschamp-formation.fr/formations/parcours-videaste-etalonnage): le Parcours Vidéaste prolongé de deux jours d'étalonnage — 80 h — 3 690 €.
+- [Parcours Monteur](https://horschamp-formation.fr/formations/parcours-monteur): montage, son et étalonnage, 3 semaines — 120 h — 4 990 €.
+- [Parcours Auteur-Réalisateur](https://horschamp-formation.fr/formations/parcours-auteur-realisateur): écrire son projet de film, le préparer et le tourner — 104 h — 3 990 €.
+- [Parcours Audiovisuel complet](https://horschamp-formation.fr/formations/parcours-audiovisuel-complet): de l'écriture à l'étalonnage — 104 h — 4 490 €.
 
-### Parcours expert
-- [Prêt à tourner + 24h Postproduction](https://horschamp-formation.fr/formations/pret-a-tourner-postproduction): parcours expert sur 4 mois — 104 h — 4 990 €.
+### Récit
+- [Initiation Écriture de scénario](https://horschamp-formation.fr/formations/initiation-ecriture-scenario): théorie puis ateliers d'écriture, 6 soirs — 16 h — 790 €.
+- [Atelier scénaristique](https://horschamp-formation.fr/formations/atelier-scenaristique): 8 dimanches pour avancer sur son scénario — 32 h — 990 €.
+- [Initiation Production](https://horschamp-formation.fr/formations/initiation-production): préparer, organiser et suivre un tournage — 8 h — 390 €.
 
-### Modules d'entrée
-- [Technique plateau](https://horschamp-formation.fr/formations/technique-plateau): cadrage, lumière, prise de son — 3 jours — 1 290 €.
-- [Technique plateau + Tournage](https://horschamp-formation.fr/formations/technique-plateau-tournage): approfondissement + projet filmé — 4 jours — 1 890 €.
-- [Postproduction](https://horschamp-formation.fr/formations/postproduction): montage image et son, export — 24 h — 1 290 €.
-- [Postproduction + Étalonnage](https://horschamp-formation.fr/formations/postproduction-etalonnage): montage avancé + DaVinci Resolve — 40 h — 1 890 €.
+### Captation
+- [Chef opérateur Alexa Mini](https://horschamp-formation.fr/formations/chef-operateur-alexa-mini): concevoir l'image d'un film sur une ARRI Alexa Mini — 40 h — 2 190 €.
+- [Podcast vidéo](https://horschamp-formation.fr/formations/podcast-video): enregistrer, filmer et monter un podcast vidéo en 4 jours — 32 h — 1 790 €.
 
-## Formations au planning 2027 (prévisionnel)
-TP Monteur, Parcours Vidéaste (semaine ou samedi), Étalonnage, Chef op, Podcast,
-Photo argentique, Photo numérique, Accompagnement écriture, Bande démo, et
-initiations à l'écriture, à la production et à l'acting. Dates et horaires :
-https://horschamp-formation.fr/planning
+### Postproduction
+- [Étalonnage DaVinci Resolve](https://horschamp-formation.fr/formations/etalonnage-davinci-resolve): correction primaire et secondaire, intention visuelle — 16 h — 990 €.
+
+### Photo
+- [Photo argentique, prise de vue et tirage](https://horschamp-formation.fr/formations/photo-argentique): pellicule, développement et tirage à l'école — 24 h — 1 490 €.
+- [Photo numérique](https://horschamp-formation.fr/formations/photo-numerique): exposition, optiques, lumière naturelle et artificielle — 16 h — 990 €.
+
+### Acting
+- [Initiation Jeu face caméra](https://horschamp-formation.fr/formations/initiation-jeu-face-camera): le jeu réaliste au cinéma, 4 jeudis soir — 8 h — 390 €.
+- [Bande démo comédien](https://horschamp-formation.fr/formations/bande-demo-comedien): tourner les scènes de sa bande démo en studio — 8 h ou 16 h — 490 € (4 soirs) / 890 € (8 soirs).
+
+## Planning 2027 (prévisionnel)
+Dates et horaires des sessions de février à juillet 2027, formation par formation :
+https://horschamp-formation.fr/planning. Inscription après un premier échange, jusqu'à
+15 jours avant la session. Un seul prix, quel que soit le financement.
 
 ## Pages clés
 - [Toutes les formations](https://horschamp-formation.fr/formations)
@@ -32,7 +45,7 @@ https://horschamp-formation.fr/planning
 - [Notre pédagogie](https://horschamp-formation.fr/methode): apprendre par la pratique.
 - [Formateurs](https://horschamp-formation.fr/methode#formateurs): professionnels en activité.
 - [Studio partenaire Gump](https://horschamp-formation.fr/methode#gump): studio de post-production à Paris.
-- [Financement & inscription](https://horschamp-formation.fr/financement): CPF, France Travail, AFDAS, OPCO, financement personnel.
+- [Financement & inscription](https://horschamp-formation.fr/financement): AFDAS, OPCO, France Travail, employeur, autofinancement jusqu'à 4 fois sans frais.
 - [Témoignages](https://horschamp-formation.fr/temoignages)
 - [Contact](https://horschamp-formation.fr/contact)
 - [Blog](https://horschamp-formation.fr/blog): conseils et ressources audiovisuelles.

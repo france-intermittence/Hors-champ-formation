@@ -27,7 +27,7 @@ export const posts: Post[] = [
     author: "Julien Mercier",
     image: "/blog/reussir-son-premier-tournage.jpg",
     featured: true,
-    relatedFormationSlug: "pret-a-tourner",
+    relatedFormationSlug: "parcours-videaste",
     intro:
       "Un premier tournage concentre beaucoup d'enjeux : matériel, lieu, équipe, personnes filmées, temps limité, météo, autorisations et résultat attendu. La plupart des problèmes se résolvent avant le jour J avec une méthode simple : clarifier l'intention, découper le film, sécuriser la logistique et préparer la postproduction.",
     sections: [
