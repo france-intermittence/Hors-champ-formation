@@ -27,7 +27,6 @@ export const site = {
 
 /** Liens d'autorité (financeurs officiels) — liens externes sortants. */
 export const financingLinks: { label: string; href: string }[] = [
-  { label: "Mon Compte Formation (CPF)", href: "https://www.moncompteformation.gouv.fr" },
   { label: "France Travail", href: "https://www.francetravail.fr" },
   { label: "AFDAS", href: "https://www.afdas.com" },
   { label: "Les OPCO", href: "https://travail-emploi.gouv.fr/les-operateurs-de-competences-opco" },
@@ -50,11 +49,11 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     items: [
       { label: "Toutes les formations", href: "/formations" },
       { label: "Planning 2027", href: "/planning" },
-      { label: "Prêt à tourner", href: "/formations/pret-a-tourner" },
-      { label: "Prêt à tourner + Étalonnage", href: "/formations/pret-a-tourner-etalonnage" },
-      { label: "Parcours expert", href: "/formations/pret-a-tourner-postproduction" },
-      { label: "Technique plateau", href: "/formations/technique-plateau" },
-      { label: "Postproduction", href: "/formations/postproduction" },
+      { label: "Parcours Vidéaste", href: "/formations/parcours-videaste" },
+      { label: "Parcours Monteur", href: "/formations/parcours-monteur" },
+      { label: "Parcours Auteur-Réalisateur", href: "/formations/parcours-auteur-realisateur" },
+      { label: "Chef opérateur Alexa Mini", href: "/formations/chef-operateur-alexa-mini" },
+      { label: "Podcast vidéo", href: "/formations/podcast-video" },
     ],
   },
   {

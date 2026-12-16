@@ -67,6 +67,7 @@ export default function MentionsLegalesPage() {
               </h2>
               <p className="mt-3">MAL BARRÉ — {site.name}</p>
               <p className="mt-3">SIREN : 949 290 092</p>
+              <p className="mt-3">Siège : 74 avenue de Wagram, 75017 Paris</p>
               <p className="mt-3">
                 Déclaration d’activité enregistrée sous le numéro 11757613375
                 auprès du préfet de région d’Île-de-France.
@@ -75,6 +76,11 @@ export default function MentionsLegalesPage() {
               <p className="mt-3">
                 Hors Champ Formation bénéficie de la certification qualité Qualiopi
                 au titre de la catégorie d’action suivante : Actions de formation.
+                Certificat Qualiopi n° 728111-1 délivré par Certifopac, valable du
+                12/06/2026 au 11/06/2029.
+              </p>
+              <p className="mt-3">
+                Tarifs nets de taxes : exonération de TVA, article 261-4-4° a du CGI.
               </p>
             </section>
 

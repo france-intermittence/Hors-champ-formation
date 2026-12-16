@@ -1,6 +1,6 @@
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import LeadsTable from "@/components/admin/LeadsTable";
-import { getAllFormations } from "@/data/formations";
+import { getAllFormations, legacyFormations } from "@/data/formations";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +11,11 @@ export default async function AdminLeadsPage() {
     .order("created_at", { ascending: false });
 
   const formations = await getAllFormations();
-  const formationTitles = Object.fromEntries(formations.map((f) => [f.slug, f.title]));
+  // Les demandes reçues avant la brochure 2027 gardent le nom de l'ancienne formation.
+  const formationTitles = {
+    ...Object.fromEntries(Object.entries(legacyFormations).map(([slug, f]) => [slug, `${f.title} (ancienne offre)`])),
+    ...Object.fromEntries(formations.map((f) => [f.slug, f.title])),
+  };
 
   return (
     <div>

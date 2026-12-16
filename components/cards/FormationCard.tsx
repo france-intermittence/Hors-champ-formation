@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Clock, BarChart3 } from "lucide-react";
 import type { Formation } from "@/types";
-import { formatPrice } from "@/lib/utils";
+import { formatFormationPrice } from "@/lib/utils";
 
 interface FormationCardProps {
   formation: Formation;
@@ -78,7 +78,7 @@ export default function FormationCard({
         </p>
 
         <p className="mt-4 font-condensed text-lg font-semibold uppercase tracking-wide2 text-ink">
-          {formatPrice(formation.price)}
+          {formatFormationPrice(formation)}
         </p>
 
         <div className="mt-4 flex items-center gap-5 border-t border-line pt-4">

@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
     // Corps absent ou invalide : on purge quand même les pages de listing.
   }
 
-  const paths = ["/", "/blog", "/sitemap.xml"];
+  const paths = ["/", "/blog", "/formations", "/planning", "/sitemap.xml"];
   if (slug) paths.push(`/blog/${slug}`);
 
   for (const path of paths) {

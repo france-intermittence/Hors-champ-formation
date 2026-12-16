@@ -242,6 +242,41 @@ export default function FormationForm({ mode, initialFormation, otherFeaturedCou
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
+            <FieldLabel htmlFor="places" hint="Nombre de places par session, ex. « 6 » ou « 6 en semaine, 8 le samedi ».">
+              Places
+            </FieldLabel>
+            <input
+              id="places"
+              value={formation.places ?? ""}
+              onChange={(e) => setFormation((f) => ({ ...f, places: e.target.value }))}
+              className={fieldClass}
+            />
+          </div>
+          <div>
+            <FieldLabel htmlFor="prerequisites" hint="Ex. « Savoir utiliser un ordinateur. » ou « Aucun. »">
+              Prérequis
+            </FieldLabel>
+            <input
+              id="prerequisites"
+              value={formation.prerequisites ?? ""}
+              onChange={(e) => setFormation((f) => ({ ...f, prerequisites: e.target.value }))}
+              className={fieldClass}
+            />
+          </div>
+        </div>
+        <div>
+          <FieldLabel htmlFor="audience" hint="« Pour qui » : le public visé, en une phrase. Affiché dans les infos pratiques.">
+            Public visé
+          </FieldLabel>
+          <input
+            id="audience"
+            value={formation.audience ?? ""}
+            onChange={(e) => setFormation((f) => ({ ...f, audience: e.target.value }))}
+            className={fieldClass}
+          />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
             <FieldLabel htmlFor="price" hint="Prix en euros, sans espace ni symbole. Laissez vide pour afficher « Nous consulter ».">
               Prix (€)
             </FieldLabel>
@@ -255,7 +290,18 @@ export default function FormationForm({ mode, initialFormation, otherFeaturedCou
             />
           </div>
           <div>
-            <FieldLabel htmlFor="level" required hint="Public visé, affiché dans les infos pratiques de la page détail.">
+            <FieldLabel htmlFor="priceLabel" hint="À remplir seulement s'il y a plusieurs tarifs, ex. « 490 € / 890 € ». Remplace le prix à l'affichage.">
+              Libellé du prix
+            </FieldLabel>
+            <input
+              id="priceLabel"
+              value={formation.priceLabel ?? ""}
+              onChange={(e) => setFormation((f) => ({ ...f, priceLabel: e.target.value }))}
+              className={fieldClass}
+            />
+          </div>
+          <div>
+            <FieldLabel htmlFor="level" required hint="Niveau, utilisé par le filtre du catalogue et affiché dans le résumé.">
               Niveau
             </FieldLabel>
             <select

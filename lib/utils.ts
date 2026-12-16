@@ -24,6 +24,11 @@ export function formatPrice(price?: number): string {
   return `${new Intl.NumberFormat("fr-FR").format(price)} €`;
 }
 
+/** Prix d'une formation : son libellé s'il y a plusieurs tarifs (ex. "490 € / 890 €"), sinon le prix. */
+export function formatFormationPrice(formation: { price?: number; priceLabel?: string }): string {
+  return formation.priceLabel || formatPrice(formation.price);
+}
+
 /** Convertit une chaîne en slug URL/fichier friendly, ex. "Été à Paris !" -> "ete-a-paris". */
 export function slugify(input: string): string {
   return input

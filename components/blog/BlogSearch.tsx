@@ -74,7 +74,7 @@ export default function BlogSearch() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === "Escape" && query && setQuery("")}
-          placeholder="Cadrage, lumière, financement CPF…"
+          placeholder="Cadrage, lumière, financement…"
           autoComplete="off"
           maxLength={100}
           className="h-14 w-full border border-line bg-paper pl-12 pr-12 text-base text-ink placeholder:text-ghost transition-colors focus:border-ink focus:outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"

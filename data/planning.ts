@@ -5,6 +5,8 @@
 
 export interface PlanningCourse {
   id: string;
+  /** Formation correspondante dans le catalogue (`/formations/<slug>`). */
+  slug: string;
   name: string;
   /** Intitulé utilisé dans `team.courses`, pour relier les formateurs. */
   teamLabel?: string;
@@ -25,19 +27,19 @@ export interface PlanningSession {
 }
 
 export const planningCourses: PlanningCourse[] = [
-  { id: "tp-monteur", name: "TP Monteur", teamLabel: "TP Monteur", duration: "120 h · 15 jours", rhythm: "Février, avril, juin", schedule: "Du lundi au vendredi, 3 semaines, 10h–18h", room: "Salle de cours", places: "6 maximum" },
-  { id: "parcours-semaine", name: "Parcours Vidéaste · semaine", teamLabel: "Parcours Vidéaste", duration: "64 h · 8 jours", rhythm: "Mars, mai, juillet", schedule: "Du lundi au vendredi puis du lundi au mercredi, 10h–18h", room: "Salle de cours, studio les 2 jours de tournage", places: "6 maximum" },
-  { id: "parcours-samedi", name: "Parcours Vidéaste · samedi", teamLabel: "Parcours Vidéaste", duration: "64 h · 8 samedis", rhythm: "Promos de 8 samedis", schedule: "Tous les samedis, 10h30–18h30", room: "Salle de cours, studio les 2 jours de tournage", places: "8 maximum" },
-  { id: "etalonnage", name: "Étalonnage", duration: "16 h · 2 jours", rhythm: "Mars, mai, juillet", schedule: "Option du Parcours Vidéaste semaine : jeudi et vendredi, 10h–18h", room: "Salle de cours", places: "6 maximum" },
-  { id: "chef-op", name: "Chef op", teamLabel: "Chef op", duration: "40 h · 5 jours", rhythm: "Mars, mai, juillet", schedule: "Lundis, mercredis et dimanches sur deux semaines", room: "Studio", places: "6 maximum" },
-  { id: "podcast", name: "Podcast", teamLabel: "Podcast", duration: "32 h · 4 jours", rhythm: "Chaque mois", schedule: "4 jours consécutifs en 4e semaine, 10h–18h", room: "Salle de cours, studio le jour de tournage", places: "6" },
-  { id: "photo-argentique", name: "Photo argentique", teamLabel: "Photo argentique", duration: "24 h · 3 dimanches", rhythm: "Février, avril, juin", schedule: "3 dimanches, 10h30–18h30", room: "Studio", places: "6 maximum" },
-  { id: "photo-numerique", name: "Photo numérique", teamLabel: "Photo numérique", duration: "16 h · 2 dimanches", rhythm: "Mars, mai, juillet", schedule: "2 dimanches, 10h30–18h30", room: "Studio", places: "6 maximum" },
-  { id: "accompagnement-ecriture", name: "Accompagnement écriture", teamLabel: "Accompagnement Écriture", duration: "32 h · 8 × 4 h", rhythm: "Groupes de 8 dimanches", schedule: "Le dimanche, 15h–19h", room: "Salle de cours", places: "6 maximum" },
-  { id: "bande-demo", name: "Bande démo", teamLabel: "Bande démo", duration: "8 h ou 16 h", rhythm: "En continu, entrée possible en cours", schedule: "Lundis et mercredis, 19h–21h", room: "Studio", places: "6 à 8" },
-  { id: "init-ecriture", name: "Init. écriture", teamLabel: "Init. Écriture", duration: "16 h · 6 séances", rhythm: "Chaque mois", schedule: "Théorie 19h–21h, puis pratique 18h30–21h30", room: "Salle de cours", places: "6 maximum" },
-  { id: "init-production", name: "Init. production", teamLabel: "Init. Production", duration: "8 h · 4 × 2 h", rhythm: "Chaque mois", schedule: "Mardis et jeudis sur deux semaines, 19h–21h", room: "Salle de cours", places: "5 maximum" },
-  { id: "init-acting", name: "Init. acting", teamLabel: "Init. Acting", duration: "8 h · 4 × 2 h", rhythm: "En continu", schedule: "Tous les jeudis, 19h–21h", room: "Studio", places: "6 à 8" },
+  { id: "tp-monteur", slug: "parcours-monteur", name: "Parcours Monteur", teamLabel: "Parcours Monteur", duration: "120 h · 15 jours", rhythm: "Février, avril, juin", schedule: "Du lundi au vendredi, 3 semaines, 10h–18h", room: "Salle de cours", places: "6 maximum" },
+  { id: "parcours-semaine", slug: "parcours-videaste", name: "Parcours Vidéaste · semaine", teamLabel: "Parcours Vidéaste", duration: "64 h · 8 jours", rhythm: "Mars, mai, juillet", schedule: "Du lundi au vendredi puis du lundi au mercredi, 10h–18h", room: "Salle de cours, studio les 2 jours de tournage", places: "6 maximum" },
+  { id: "parcours-samedi", slug: "parcours-videaste", name: "Parcours Vidéaste · samedi", teamLabel: "Parcours Vidéaste", duration: "64 h · 8 samedis", rhythm: "Promos de 8 samedis", schedule: "Tous les samedis, 10h30–18h30", room: "Salle de cours, studio les 2 jours de tournage", places: "8 maximum" },
+  { id: "etalonnage", slug: "etalonnage-davinci-resolve", name: "Étalonnage DaVinci Resolve", duration: "16 h · 2 jours", rhythm: "Mars, mai, juillet", schedule: "Option du Parcours Vidéaste semaine : jeudi et vendredi, 10h–18h", room: "Salle de cours", places: "6 maximum" },
+  { id: "chef-op", slug: "chef-operateur-alexa-mini", name: "Chef opérateur Alexa Mini", teamLabel: "Chef opérateur Alexa Mini", duration: "40 h · 5 jours", rhythm: "Mars, mai, juillet", schedule: "Lundis, mercredis et dimanches sur deux semaines", room: "Studio", places: "6 maximum" },
+  { id: "podcast", slug: "podcast-video", name: "Podcast vidéo", teamLabel: "Podcast vidéo", duration: "32 h · 4 jours", rhythm: "Chaque mois", schedule: "4 jours consécutifs en 4e semaine, 10h–18h", room: "Salle de cours, studio le jour de tournage", places: "6" },
+  { id: "photo-argentique", slug: "photo-argentique", name: "Photo argentique", teamLabel: "Photo argentique", duration: "24 h · 3 dimanches", rhythm: "Février, avril, juin", schedule: "3 dimanches, 10h30–18h30", room: "Studio", places: "6 maximum" },
+  { id: "photo-numerique", slug: "photo-numerique", name: "Photo numérique", teamLabel: "Photo numérique", duration: "16 h · 2 dimanches", rhythm: "Mars, mai, juillet", schedule: "2 dimanches, 10h30–18h30", room: "Studio", places: "6 maximum" },
+  { id: "accompagnement-ecriture", slug: "atelier-scenaristique", name: "Atelier scénaristique", teamLabel: "Atelier scénaristique", duration: "32 h · 8 × 4 h", rhythm: "Groupes de 8 dimanches", schedule: "Le dimanche, 15h–19h", room: "Salle de cours", places: "6 maximum" },
+  { id: "bande-demo", slug: "bande-demo-comedien", name: "Bande démo comédien", teamLabel: "Bande démo comédien", duration: "8 h ou 16 h", rhythm: "En continu, entrée possible en cours", schedule: "Lundis et mercredis, 19h–21h", room: "Studio", places: "6 à 8" },
+  { id: "init-ecriture", slug: "initiation-ecriture-scenario", name: "Initiation Écriture de scénario", teamLabel: "Initiation Écriture de scénario", duration: "16 h · 6 séances", rhythm: "Chaque mois", schedule: "Théorie 19h–21h, puis pratique 18h30–21h30", room: "Salle de cours", places: "6 maximum" },
+  { id: "init-production", slug: "initiation-production", name: "Initiation Production", teamLabel: "Initiation Production", duration: "8 h · 4 × 2 h", rhythm: "Chaque mois", schedule: "Mardis et jeudis sur deux semaines, 19h–21h", room: "Salle de cours", places: "5 maximum" },
+  { id: "init-acting", slug: "initiation-jeu-face-camera", name: "Initiation Jeu face caméra", teamLabel: "Initiation Jeu face caméra", duration: "8 h · 4 × 2 h", rhythm: "En continu", schedule: "Tous les jeudis, 19h–21h", room: "Studio", places: "6 à 8" },
 ];
 
 type Row = [string, string, string, string, string, 0 | 1];

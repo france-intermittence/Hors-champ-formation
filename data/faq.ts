@@ -10,17 +10,17 @@ export const generalFaq: FaqItem[] = [
   {
     question: "Quels sont les prérequis ?",
     answer:
-      "La plupart de nos formations sont accessibles aux débutants motivés. Aucun matériel personnel n'est exigé : tout l'équipement professionnel est fourni sur place. Les prérequis éventuels sont indiqués sur chaque fiche formation.",
+      "Nos formations sont ouvertes sans condition de diplôme ni d'expérience. Selon la formation, il suffit de savoir utiliser un ordinateur, ou rien du tout. Les prérequis sont indiqués sur chaque fiche. Le matériel professionnel est fourni au studio.",
   },
   {
     question: "Comment se déroule l'évaluation ?",
     answer:
-      "L'évaluation est continue et pratique : mises en situation, ateliers et projet final en conditions réelles. Vous recevez des retours personnalisés tout au long du parcours et une attestation en fin de formation.",
+      "Positionnement à l'entrée, exercices évalués par le formateur, grille d'acquis au début et à la fin, puis projet final. Une attestation de fin de formation est remise à chacun.",
   },
   {
     question: "Existe-t-il des financements ?",
     answer:
-      "Oui. Selon votre situation, votre formation peut être prise en charge en tout ou partie (financement personnel, entreprise, organismes partenaires) et le paiement en plusieurs fois est possible. Nous vous accompagnons dans le montage de votre dossier.",
+      "Oui. Selon votre situation : AFDAS pour les professionnels de la culture et de l'audiovisuel, OPCO pour les salariés, France Travail pour les demandeurs d'emploi, votre employeur, ou en autofinancement jusqu'à 4 fois sans frais. Le prix est le même quel que soit le financement. Nous vous aidons à monter votre dossier. Les conditions de chaque dispositif peuvent évoluer : contactez-nous.",
   },
 ];
 
@@ -29,7 +29,7 @@ export const financingFaq: FaqItem[] = [
   {
     question: "Comment savoir si ma formation est finançable ?",
     answer:
-      "Le plus simple est d'échanger avec nous : nous analysons votre situation (salarié, indépendant, demandeur d'emploi, entreprise) et identifions les solutions de financement mobilisables pour votre profil.",
+      "Le plus simple est d'échanger avec nous : nous regardons votre situation (professionnel de l'audiovisuel, salarié, demandeur d'emploi, entreprise) et le dispositif adapté : AFDAS, OPCO, France Travail ou employeur.",
   },
   {
     question: "Quel est le délai pour obtenir une prise en charge ?",
@@ -39,7 +39,7 @@ export const financingFaq: FaqItem[] = [
   {
     question: "Puis-je payer en plusieurs fois ?",
     answer:
-      "Oui, le paiement en plusieurs fois est possible pour un financement personnel. Les modalités sont définies ensemble lors de votre inscription.",
+      "Oui : en autofinancement, vous pouvez régler jusqu'à 4 fois sans frais.",
   },
   {
     question: "Que se passe-t-il si mon financement n'est pas accepté ?",

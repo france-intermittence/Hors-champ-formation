@@ -15,7 +15,7 @@ export default function TeamCard({
   compact?: boolean;
 }) {
   return (
-    <figure id={compact ? undefined : member.slug} className="scroll-mt-28">
+    <figure id={compact ? undefined : member.anchor} className="scroll-mt-28">
       {member.image ? (
         <div
           tabIndex={member.hoverImage ? 0 : undefined}
@@ -23,7 +23,7 @@ export default function TeamCard({
         >
           <Image
             src={member.image}
-            alt={`${member.name}, ${member.role}, formateur audiovisuel chez Hors Champ Formation à Paris`}
+            alt={`${member.firstName}, ${member.role}, formateur audiovisuel chez Hors Champ Formation à Paris`}
             fill
             sizes={sizes}
             className="object-cover"
@@ -43,13 +43,13 @@ export default function TeamCard({
         <ImagePlaceholder
           ratio="portrait"
           className="!aspect-[4/5]"
-          word={member.name.split(" ")[0]}
+          word={member.firstName}
           grid={false}
         />
       )}
       <figcaption className="mt-4">
         <h3 className="font-condensed text-lg font-semibold uppercase tracking-wide2">
-          {member.name}
+          {member.firstName}
         </h3>
         <p className="text-sm text-muted">{member.role}</p>
         {!compact && <p className="mt-3 text-sm leading-relaxed">{member.bio}</p>}
