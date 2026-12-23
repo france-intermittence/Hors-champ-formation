@@ -8,8 +8,8 @@ export const site = {
   baseline: "Ce que vous ne voyez pas fait la différence.",
   url: "https://horschamp-formation.fr",
   email: "contact@horschamp-formation.fr",
-  phone: "+33777325243",
-  phoneDisplay: "07 77 32 52 43",
+  phone: "+33676550059",
+  phoneDisplay: "06 76 55 00 59",
   address: {
     street: "9 Rue Victor Segalen",
     zip: "75020",

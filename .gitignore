@@ -33,3 +33,6 @@ next-env.d.ts
 # netlify
 .netlify
 .backups/
+
+# Variables à coller dans Netlify (secrets)
+.env.netlify
