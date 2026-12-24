@@ -69,7 +69,7 @@ export default async function BlogPaginatedPage({ params }: PageProps) {
 
       <Section>
         <SectionHeading label="Tous les articles" index="·" title={<>Articles précédents</>} />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post, i) => (
             <Reveal key={post.slug} delay={i * 80}>
               <BlogCard post={post} />

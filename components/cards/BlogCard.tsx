@@ -27,9 +27,8 @@ export default function BlogCard({ post, horizontal = false }: BlogCardProps) {
                 alt={`Illustration de l’article « ${post.title} » — ${post.category}`}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover grayscale contrast-110 transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
+                className="object-cover grayscale-[50%] transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
               />
-              <div className="absolute inset-0 bg-ink/10 transition-colors group-hover:bg-ink/5" aria-hidden />
             </>
           ) : (
             <span
@@ -70,17 +69,16 @@ export default function BlogCard({ post, horizontal = false }: BlogCardProps) {
       href={href}
       className="group flex h-full flex-col border border-line bg-paper transition-colors hover:border-ink"
     >
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-canvas">
+      <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-ink-deep">
         {post.image ? (
           <>
             <Image
               src={post.image}
               alt={`Illustration de l’article « ${post.title} » — ${post.category}`}
               fill
-              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover grayscale contrast-110 transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              className="object-contain transition duration-500 group-hover:grayscale-0 grayscale-[30%]"
             />
-            <div className="absolute inset-0 bg-ink/10 transition-colors group-hover:bg-ink/5" aria-hidden />
           </>
         ) : (
           <span
@@ -99,7 +97,7 @@ export default function BlogCard({ post, horizontal = false }: BlogCardProps) {
           <span aria-hidden>·</span>
           <span>{post.readingTime}</span>
         </div>
-        <h3 className="mt-3 font-condensed text-xl font-semibold leading-tight">
+        <h3 className="mt-3 font-condensed text-lg font-semibold leading-tight">
           {post.title}
         </h3>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">

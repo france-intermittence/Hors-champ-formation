@@ -543,7 +543,7 @@ export async function getRelatedPosts(slug: string, count = 3): Promise<Post[]> 
 }
 
 /** Nombre d'articles affichés par page sur le blog. */
-export const POSTS_PER_PAGE = 4;
+export const POSTS_PER_PAGE = 6;
 
 export interface PostsPage {
   posts: Post[];

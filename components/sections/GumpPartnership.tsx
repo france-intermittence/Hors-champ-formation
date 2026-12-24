@@ -5,6 +5,7 @@ import SectionHeading from "@/components/sections/SectionHeading";
 import CTAButton from "@/components/ui/CTAButton";
 import Chips from "@/components/ui/Chips";
 import Reveal from "@/components/ui/Reveal";
+import YouTubeFacade from "@/components/ui/YouTubeFacade";
 import { gumpPhotos, gumpStats, gumpUrl } from "@/data/gump";
 
 const arguments_ = [
@@ -92,8 +93,15 @@ export default function GumpPartnership() {
 
       <div className="mt-16 grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="space-y-5 text-lg leading-relaxed text-ghost">
-          <h3 className="font-display text-4xl uppercase leading-none text-canvas">
-            Hors Champ × Gump
+          <h3 className="flex flex-wrap items-center gap-x-4 gap-y-3 font-display text-4xl uppercase leading-none text-canvas">
+            Hors Champ ×
+            <Image
+              src="/gump/gump-logo-blanc.png"
+              alt="Gump"
+              width={937}
+              height={342}
+              className="h-9 w-auto"
+            />
           </h3>
           <p>
             Un métier de l’image ne s’apprend pas devant des diapositives. Il
@@ -131,6 +139,49 @@ export default function GumpPartnership() {
             </li>
           ))}
         </ul>
+      </div>
+
+
+      <div id="mal-barre" className="mt-20 scroll-mt-28 grid items-center gap-10 border-t border-canvas/15 pt-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <Reveal>
+          <YouTubeFacade
+            videoId="MfKZpfIqLi0"
+            title="Mal Barré, court métrage — Nikon Film Festival 2024"
+            poster="/malbarre/mal-barre-court-metrage-nikon-film-festival-2024.webp"
+            sizes="(min-width: 1024px) 700px, 100vw"
+          />
+        </Reveal>
+        <div className="space-y-5 text-lg leading-relaxed text-ghost">
+          <p className="font-condensed text-xs font-semibold uppercase tracking-label text-ghost">
+            Entouré de professionnels primés
+          </p>
+          <h3 className="font-display text-4xl uppercase leading-none text-canvas">
+            Mal Barré, Prix du meilleur montage
+          </h3>
+          <p>
+            Votre formateur Solal Elmosnino a reçu le{" "}
+            <strong className="font-semibold text-canvas">Prix du meilleur montage au Nikon Film Festival 2024</strong>{" "}
+            avec « Mal Barré », court métrage de 2 min 20 coréalisé avec Paul
+            Orlowski, sur le thème imposé du feu, parmi plus de 2 700 films en
+            compétition.
+          </p>
+          <p>
+            Chez Hors Champ, vous apprenez auprès de gens qui font : des
+            réalisateurs et techniciens en activité, dont certains sont
+            récompensés par l’un des plus grands festivals de courts métrages en
+            France.
+          </p>
+          <a
+            href="https://www.youtube.com/watch?v=MfKZpfIqLi0"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-condensed text-sm font-semibold uppercase tracking-wide2 text-canvas underline underline-offset-4"
+          >
+            Voir sur YouTube
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
+            <span className="sr-only"> (nouvel onglet)</span>
+          </a>
+        </div>
       </div>
 
       <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

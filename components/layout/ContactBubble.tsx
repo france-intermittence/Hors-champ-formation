@@ -10,6 +10,9 @@ const whatsappUrl = `https://wa.me/${site.phone.replace(/\D/g, "")}?text=${encod
   "Bonjour, je souhaite avoir des renseignements sur vos formations."
 )}`;
 
+const AUTO_OPEN_KEY = "hors-champ-quick-lead-auto";
+const CONSENT_KEY = "hors-champ-cookie-consent";
+
 const actions = [
   {
     label: "Message",
@@ -43,6 +46,33 @@ export default function ContactBubble() {
   useEffect(() => {
     setOpen(false);
     setLeadOpen(false);
+  }, [pathname]);
+
+  // Ouverture automatique, une seule fois par visiteur : 15 s après l'arrivée,
+  // et seulement une fois le choix sur les cookies fait (accepté ou refusé).
+  useEffect(() => {
+    if (pathname === "/contact") return;
+    try {
+      if (window.localStorage.getItem(AUTO_OPEN_KEY)) return;
+    } catch {
+      return;
+    }
+    let elapsed = false;
+    const tryOpen = () => {
+      if (!elapsed || !window.localStorage.getItem(CONSENT_KEY)) return;
+      if (document.querySelector("dialog[open]")) return;
+      window.localStorage.setItem(AUTO_OPEN_KEY, "1");
+      setLeadOpen(true);
+    };
+    const timer = window.setTimeout(() => {
+      elapsed = true;
+      tryOpen();
+    }, 15000);
+    window.addEventListener("hors-champ-consent-saved", tryOpen);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hors-champ-consent-saved", tryOpen);
+    };
   }, [pathname]);
 
   useEffect(() => {

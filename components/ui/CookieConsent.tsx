@@ -18,6 +18,7 @@ export default function CookieConsent() {
 
   const saveChoice = (value: ConsentValue) => {
     window.localStorage.setItem(STORAGE_KEY, value);
+    window.dispatchEvent(new Event("hors-champ-consent-saved"));
     setVisible(false);
   };
 

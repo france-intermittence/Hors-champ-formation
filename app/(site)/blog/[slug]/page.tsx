@@ -106,10 +106,10 @@ export default async function ArticlePage({ params }: PageProps) {
             <span>{post.readingTime} de lecture</span>
           </div>
 
-          <h1 className="mt-6 max-w-4xl font-display text-display-lg uppercase">
+          <h1 className="mt-6 max-w-4xl font-display text-display-md uppercase">
             {post.title}
           </h1>
-          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-muted">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
             {renderRichText(post.intro)}
           </p>
           <p className="mt-6 font-mono text-xs uppercase tracking-wide2 text-muted">
@@ -119,19 +119,18 @@ export default async function ArticlePage({ params }: PageProps) {
       </section>
 
       {/* Image principale */}
-      <Container className="py-10 lg:py-12">
+      <Container className="py-8 lg:py-10">
         {post.image ? (
-          <div className="film-grain viewfinder relative aspect-[21/9] overflow-hidden border border-line bg-ghost/20">
+          <div className="film-grain viewfinder relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:aspect-[2/1] xl:aspect-[16/7] border border-line bg-ghost/20">
             <Image
               src={post.image}
               alt={`Illustration de l’article « ${post.title} » — ${post.category}`}
               fill
               priority
-              sizes="100vw"
-              className="object-cover grayscale contrast-110"
+              sizes="(min-width: 1440px) 1440px, 100vw"
+              className="object-cover grayscale-[60%]"
             />
             <div className="scan-line" aria-hidden />
-            <div className="absolute inset-0 bg-ink/10" aria-hidden />
             <span className="absolute bottom-3 left-3 bg-canvas/90 px-2 py-1 font-mono text-[0.65rem] uppercase tracking-wide2 text-ink/70">
               Hors Champ — {post.category}
             </span>
@@ -169,14 +168,14 @@ export default async function ArticlePage({ params }: PageProps) {
           </aside>
 
           {/* Corps de l'article */}
-          <article className="max-w-2xl">
+          <article className="max-w-3xl">
             {post.sections.map((section, i) => (
               <section
                 key={section.id}
                 id={section.id}
                 className="scroll-mt-28 border-t border-line pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-12"
               >
-                <h2 className="font-display text-display-md uppercase">
+                <h2 className="font-display text-2xl uppercase sm:text-3xl">
                   <span className="mr-3 font-mono text-base align-middle text-muted">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -184,7 +183,7 @@ export default async function ArticlePage({ params }: PageProps) {
                 </h2>
                 <div className="mt-5 space-y-4">
                   {section.body.map((paragraph, p) => (
-                    <p key={`${section.id}-${p}`} className="text-lg leading-relaxed text-ink/85">
+                    <p key={`${section.id}-${p}`} className="text-base leading-relaxed text-ink/85">
                       {renderRichText(paragraph)}
                     </p>
                   ))}

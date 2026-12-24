@@ -63,13 +63,6 @@ export default async function BlogPage() {
 
       <BlogWebMcp />
 
-      {/* Recherche */}
-      <section className="bg-canvas py-10 lg:py-12">
-        <Container>
-          <BlogSearch />
-        </Container>
-      </section>
-
       {/* Article à la une */}
       <Section>
         <SectionHeading label="À la une" index="·" title={<>L&apos;article du moment</>} />
@@ -93,12 +86,17 @@ export default async function BlogPage() {
             </li>
           ))}
         </ul>
+
+        {/* Recherche : sous les catégories, alignée à gauche comme le reste de la section */}
+        <div className="mt-12 border-t border-line pt-10">
+          <BlogSearch />
+        </div>
       </Section>
 
       {/* Articles récents */}
       <Section divider>
         <SectionHeading label="Récemment" index="·" title={<>Articles récents</>} />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {page.posts.map((post, i) => (
             <Reveal key={post.slug} delay={i * 80}>
               <BlogCard post={post} />

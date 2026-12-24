@@ -57,7 +57,7 @@ export default function BlogSearch() {
   };
 
   return (
-    <div role="search" className="mx-auto w-full max-w-3xl">
+    <div role="search" className="w-full max-w-2xl">
       <label htmlFor="blog-search" className="label">
         Rechercher un article
       </label>
@@ -77,7 +77,7 @@ export default function BlogSearch() {
           placeholder="Cadrage, lumière, financement…"
           autoComplete="off"
           maxLength={100}
-          className="h-14 w-full border border-line bg-paper pl-12 pr-12 text-base text-ink placeholder:text-ghost transition-colors focus:border-ink focus:outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+          className="h-14 w-full border border-line bg-canvas pl-12 pr-12 text-base text-ink placeholder:text-ghost transition-colors focus:border-ink focus:outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
         />
         {query && (
           <button
